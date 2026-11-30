@@ -102,6 +102,11 @@
           "type": "doc"
         },
         {
+          "id": "p4samd/handbook/sbom_gradle",
+          "label": "SBOM for Gradle Projects",
+          "type": "doc"
+        },
+        {
           "id": "p4samd/handbook/software_item_lifecycle",
           "label": "Software Item Lifecycle",
           "type": "doc"

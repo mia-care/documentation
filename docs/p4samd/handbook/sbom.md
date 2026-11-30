@@ -32,8 +32,9 @@ While a scan is running, the tab shows a **generating** status. If a scan does n
 
 A scan can finish successfully and still not see your dependencies. When that happens, the SBOM tab shows a warning above the component table instead of an empty list that could be read as "no dependencies". The version selector marks any snapshot that carries a warning.
 
-- **No supported dependency manifest found**: the scan did not find any lockfile or dependency manifest that the scanner supports, so the SBOM lists no components. This does not mean your software has no dependencies. Commit the lockfile of your package manager, then re-scan.
-- **Gradle dependencies not scanned**: the scanner reads Gradle dependencies only from lockfiles, and one or more Gradle projects in the repository have none. The warning names the directories. Enable Gradle dependency locking and commit the lockfiles it writes, for example with `./gradlew dependencies --write-locks` for each project, then re-scan.
+- **No supported dependency manifest found**: the scan found no lockfile or dependency manifest that the scanner supports, and no Gradle dependencies in build files, so the SBOM lists no components. This does not mean your software has no dependencies. Commit the lockfile of your package manager, then re-scan.
+- **Gradle dependencies read from build files**: one or more Gradle projects have no lockfile, so P4SaMD read the dependencies declared in their build files, without running the build. The components are in the SBOM, marked **Declared**, with the versions written in the build and without their transitive dependencies. See [SBOM for Gradle Projects Without a Lockfile](./sbom_gradle.md).
+- **Gradle dependencies not scanned**: one or more Gradle projects have no lockfile, and nothing could be read from their build files either. The warning names the directories. Enable Gradle dependency locking and commit the lockfiles it writes, for example with `./gradlew dependencies --write-locks` for each project, then re-scan.
 
 If the repository cannot be changed, [upload an SBOM](#importing-an-sbom) generated outside P4SaMD instead.
 
@@ -50,7 +51,7 @@ Once a scan completes, the SBOM tab shows the **status** (not generated / genera
 
 For each component you can review its identity (name, version, and **manufacturer**) and set a per-version **status** and **notes**, for example to record that a flagged component has been reviewed and accepted. The status is scoped to the P4SaMD version you're working in, so the same component is tracked independently across releases of your product.
 
-A component whose version does not identify an exact release (for example, a version range instead of a pinned version) is marked with an **unpinned version** badge. Two filters let you isolate unpinned components in the component table, so you can find and pin them down before a release.
+A component whose version does not identify an exact release (for example, a version range instead of a pinned version) is marked with an **unpinned version** badge. A component read from Gradle build files rather than resolved from a lockfile carries a **Declared** badge, and a filter shows only those (see [SBOM for Gradle Projects Without a Lockfile](./sbom_gradle.md)). Two filters let you isolate unpinned components in the component table, so you can find and pin them down before a release.
 
 ## Reconciliation
 
