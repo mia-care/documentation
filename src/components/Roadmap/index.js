@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import styles from './styles.module.css';
 
-export function RoadmapItem({icon, title, quarter, status = 'planned', beta = false, children}) {
+export function RoadmapItem({icon, title, quarter, status = 'planned', beta = false, tag, children}) {
   const statusLabels = {
     'available': 'Available',
     'in-progress': 'In Development',
@@ -27,6 +27,7 @@ export function RoadmapItem({icon, title, quarter, status = 'planned', beta = fa
                 {statusLabels[status]}
               </span>
               {beta && <span className={styles.betaBadge}>{'Beta'}</span>}
+              {tag && <span className={styles.tagBadge}>{tag}</span>}
             </div>
           </div>
         </div>
@@ -43,6 +44,7 @@ RoadmapItem.propTypes = {
   icon: PropTypes.node,
   quarter: PropTypes.string,
   status: PropTypes.oneOf(['available', 'in-progress', 'planned', 'soon']),
+  tag: PropTypes.string,
   title: PropTypes.string.isRequired,
 };
 
