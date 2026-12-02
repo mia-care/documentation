@@ -6,15 +6,9 @@ sidebar_label: Product Roadmap
 
 import { Roadmap, RoadmapItem } from '@site/src/components/Roadmap';
 
-The features below are in development and will roll out in upcoming minor releases throughout 2026 and beyond.
+The capabilities below are either available or in development. New features roll out in minor releases through 2026 and 2027. Timelines are indicative and may change. Items tagged **v4** will be delivered in the new P4SaMD v4 experience.
 
 <Roadmap>
-
-<RoadmapItem icon="⚠️" title="Risk Management" quarter="Q2 2026" status="available">
-
-ISO 14971-compliant risk management with hazard identification, 5×5 severity/probability risk matrix, automatic risk level computation (Unacceptable / Tolerable / Acceptable), control measures, residual risk tracking, and a full status lifecycle. Bidirectional traceability between risks, requirements, and verification evidence. CSV import and export.
-
-</RoadmapItem>
 
 <RoadmapItem icon="🤖" title="Whisper AI Assistant" quarter="Q3 2026" status="available" beta>
 
@@ -22,39 +16,57 @@ Context-aware in-platform AI assistant (**Whisper**), available in **beta** from
 
 </RoadmapItem>
 
-<RoadmapItem icon="✅" title="Verification & Validation Execution" quarter="Q3 2026" status="in-progress">
+<RoadmapItem icon="📄" title="Documentation Hub & Templates" quarter="Q4 2026" status="available">
 
-Execute test plans directly in P4SaMD with test case assignment, execution tracking, evidence attachment, and pass/fail reporting. IEC 62304-aligned V&V documentation generation with full traceability to requirements and design.
-
-</RoadmapItem>
-
-<RoadmapItem icon="🔄" title="SDLC Workflow Orchestrator" quarter="Q4 2026" status="soon">
-
-Automated workflow engine that coordinates development activities across the software lifecycle. CI/CD pipeline integration for automated test triggering, build verification, and compliance gate enforcement.
+Available since v3.8.0. A dedicated Documentation section lists configured templates and generated documents with download history. Tenant-managed document templates generate project documents as numbered, immutable revisions (DOCX, TXT, MD). The full traceability chain can be downloaded as offline audit evidence. Next, in v4: customer-authored templates with lifecycle governance, variables and baselining.
 
 </RoadmapItem>
 
-<RoadmapItem icon="📄" title="Documentation Engine" quarter="Q4 2026" status="soon">
+<RoadmapItem icon="✅" title="Verification & Validation" quarter="Q4 2026" status="available">
 
-Auto-generated compliance documentation including Software Development Plans, Risk Management Reports, Verification Reports, and Technical Files. Template-based output with PDF export and regulatory submission packaging.
-
-</RoadmapItem>
-
-<RoadmapItem icon="🏗️" title="System Design & Architecture" quarter="Q1 2027" status="planned">
-
-System architecture modeling with component diagrams, interface specifications, and design rationale capture. Automated generation of Software Architecture Documents and Detailed Design Specifications aligned to IEC 62304 requirements.
+Available since v3.9.0. Unit tests are detected automatically from your repositories and traced to software items as IEC 62304 verification evidence. Integration and system test reports are ingested automatically and traced to requirements and software items, with non-regression and safety alerts. Manual tests can be created, executed and recorded in P4SaMD, with two-way sync to your ALM.
 
 </RoadmapItem>
 
-<RoadmapItem icon="📦" title="BOM Management & SBOM" quarter="Q3 2026" status="available">
+<RoadmapItem icon="🛡️" title="Vulnerability Management" quarter="Q1 2027" status="soon">
 
-Native CycloneDX Software Bill of Materials generation, available since v3.4, with reconciliation against your declared SOUP components, license and security-classification tracking, and project-wide aggregation and export. See the [SBOM handbook page](../handbook/sbom.md) for the full walkthrough.
+Planned for v3.10. A Security section detects vulnerabilities per version from the SBOM, including third-party services and container images. Each vulnerability is evaluated with a documented rationale and linked to SOUP and risks, and reports can be generated.
 
 </RoadmapItem>
 
-<RoadmapItem icon="📊" title="Post-Market Surveillance" quarter="Q2 2027" status="planned">
+<RoadmapItem icon="🔄" title="Change Management" quarter="Q1 2027" status="soon" tag="v4">
 
-Post-market monitoring dashboard with adverse event tracking, complaint management, field action coordination, and trend analysis. Integration with vigilance reporting systems and regulatory authority portals.
+IEC 62304-aligned change management in P4SaMD. Change requests are collected in one place, with impact analysis on requirements, software items and tests. Changes are classified as significant or non-significant following MDCG 2020-3, and a change report tracks status, approvals and dates.
+
+</RoadmapItem>
+
+<RoadmapItem icon="📚" title="Extended Regulatory Coverage" quarter="Q4 2026" status="in-progress">
+
+Out-of-the-box policies for additional standards and guidance, so gap analyses cover them without manual tracking. A HIPAA policy pack for US products is available. In progress: IEC 81001-5-1, ISO/IEC 42001, IEC/TR 80002-1 and MDCG 2025-6.
+
+</RoadmapItem>
+
+<RoadmapItem icon="🔍" title="Brownfield Assessment" quarter="Q4 2026" status="in-progress">
+
+Ingestion and compliance evaluation of existing (legacy) software is available. We are improving the clarity of the assessment, with clearer status, reasoning and classification, validated against a reference set of real cases.
+
+</RoadmapItem>
+
+<RoadmapItem icon="🔌" title="MCP Server & Agentic Development" quarter="Q1 2027" status="in-progress" tag="v4">
+
+P4SaMD exposes an MCP server, so AI agents can read and manage project data with tenant isolation and role-based access enforced. Upcoming improvements let an agent build and maintain a complete P4SaMD project end to end, covering product definition, test results, releases, classifications and deletions, without switching to the web UI.
+
+</RoadmapItem>
+
+<RoadmapItem icon="🧠" title="Master AI: AI Governance" quarter="Q1 2027" status="soon" tag="v4">
+
+AI governance capabilities inside P4SaMD for AI-enabled medical devices, aligned with the EU AI Act and MDR. They include an AI inventory of every model in the product, AI extensions of the risk management file (ISO 14971 + AI Act Art. 9), dataset versioning and pedigree, model versioning with restore of a validated version, a GPAI supplier registry (Art. 53), and an AI qualification and classification wizard (MDR Rule 11, AI Act route). An early-access alpha opens to selected customers in winter 2026–27. Availability depends on your plan.
+
+</RoadmapItem>
+
+<RoadmapItem icon="🖥️" title="P4SaMD v4 Experience" quarter="Q1 2027" status="planned" tag="v4">
+
+Process-driven interface with user-customizable fields, filters and table columns. A new overview page shows your pending tasks across projects and lifecycle progress, so it is always clear what to do next. Furthermore, interactive traceability matrix in P4SaMD that highlights traceability gaps and supports impact analysis. It builds on the downloadable trace chain already available since v3.8.
 
 </RoadmapItem>
 

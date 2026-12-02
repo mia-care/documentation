@@ -136,6 +136,18 @@
   color: #d97706;
 }
 
+.tagBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.25rem 0.625rem;
+  border-radius: 12px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  border: 1px solid var(--ifm-color-emphasis-300);
+}
+
 .statusBadge.status_soon {
   background: rgba(139, 92, 246, 0.1);
   color: #8b5cf6;
