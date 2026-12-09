@@ -28,6 +28,11 @@
           "id": "p4samd/ways-of-working/existing-product",
           "label": "Existing Product and Toolchain",
           "type": "doc"
+        },
+        {
+          "id": "p4samd/ways-of-working/replace-or-keep",
+          "label": "Replace or Keep a Tool",
+          "type": "doc"
         }
       ]
     },

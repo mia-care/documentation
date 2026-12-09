@@ -51,6 +51,31 @@ const FAQ_DATA = [
     ],
   },
   {
+    category: "Adopting P4SaMD for an existing product",
+    items: [
+      {
+        q: "Do we have to stop using Jira, an ALM, GitLab or GitHub?",
+        a: "No. P4SaMD does not replace any tool by default, and you can adopt it next to your current toolchain. Your Git provider, CI pipeline and the tool you use to plan sprints stay in place, and P4SaMD reads what they already produce. See the pages P4SaMD and Jira and P4SaMD and ALMs under How to Work with P4SaMD.",
+      },
+      {
+        q: "Can P4SaMD replace some of our tools?",
+        a: "Yes, where a tool does only what P4SaMD already does. Whether a tool can be replaced depends on how much of what you use it for overlaps with P4SaMD, not on the product name. If you use Jira only to hold requirements, or an ALM only for plain requirements on work items, without custom workflows or validated integrations, P4SaMD can replace it. The same applies to requirements, risk registers and traceability matrices kept in Word or Excel, and to release documents compiled by hand. Tools used for source code, builds, sprint planning or quality management records are not replaced. See Replace or Keep a Tool under How to Work with P4SaMD.",
+      },
+      {
+        q: "Do we have to rewrite our approved documents?",
+        a: "No. Import them as they are and let the Brownfield gap analysis show what is missing. Replace a document only when a change requires it.",
+      },
+      {
+        q: "Can we start with one product or one software item?",
+        a: "Yes. Many teams pilot with a single project, connect one repository and one CI job, and expand once the loop is familiar.",
+      },
+      {
+        q: "What if we have no CI results in JUnit format?",
+        a: "Record test results manually on the Verification page, or add a JUnit report step to the job. Automatic acquisition currently supports GitLab and GitHub Actions only.",
+      },
+    ],
+  },
+  {
     category: "Artificial Intelligence",
     items: [
       {

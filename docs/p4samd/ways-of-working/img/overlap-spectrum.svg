@@ -1,0 +1,40 @@
+<svg viewBox="0 0 1100 330" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>How much a tool overlaps with P4SaMD decides whether it can be replaced</title>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#c5ced9"/><stop offset="1" stop-color="#1890FF"/></linearGradient>
+  </defs>
+  <rect width="1100" height="330" fill="#ffffff" rx="12"/>
+  <text x="550" y="34" font-size="16" font-weight="700" fill="#0b2a4a" text-anchor="middle">The more a tool only does what P4SaMD does, the easier it is to replace</text>
+  <rect x="50" y="130" width="1000" height="16" rx="8" fill="url(#g)"/>
+  <text x="50" y="118" font-size="13" font-weight="700" fill="#44546a">No overlap: keep</text>
+  <text x="550" y="118" font-size="13" font-weight="700" fill="#44546a" text-anchor="middle">Partial overlap: decide per use</text>
+  <text x="1050" y="118" font-size="13" font-weight="700" fill="#1366b3" text-anchor="end">Full overlap: can be replaced</text>
+  <g stroke="#8a97a8" stroke-width="1.5">
+    <line x1="120" y1="146" x2="120" y2="176"/><line x1="290" y1="146" x2="290" y2="176"/>
+    <line x1="470" y1="146" x2="470" y2="176"/><line x1="640" y1="146" x2="640" y2="176"/>
+    <line x1="820" y1="146" x2="820" y2="176"/><line x1="980" y1="146" x2="980" y2="176"/>
+  </g>
+  <g fill="#f3f5f8" stroke="#c5ced9" stroke-width="1.5">
+    <rect x="40" y="176" width="160" height="96" rx="10"/><rect x="210" y="176" width="160" height="96" rx="10"/>
+  </g>
+  <g fill="#fff6e5" stroke="#f0b24a" stroke-width="1.5">
+    <rect x="390" y="176" width="160" height="96" rx="10"/><rect x="560" y="176" width="160" height="96" rx="10"/>
+  </g>
+  <g fill="#e8f3ff" stroke="#1890FF" stroke-width="1.5">
+    <rect x="740" y="176" width="160" height="96" rx="10"/><rect x="910" y="176" width="140" height="96" rx="10"/>
+  </g>
+  <g font-size="13.5" font-weight="700" fill="#0b2a4a" text-anchor="middle">
+    <text x="120" y="208">Git and CI</text><text x="290" y="208">Backlog, sprints,</text><text x="290" y="226">bugs in a tracker</text>
+    <text x="470" y="208">ALM with validated</text><text x="470" y="226">workflows and</text><text x="470" y="244">integrations</text>
+    <text x="640" y="208">SBOM or SCA</text><text x="640" y="226">scanner</text>
+    <text x="820" y="208">Tracker or ALM used</text><text x="820" y="226">only for plain</text><text x="820" y="244">requirements</text>
+    <text x="980" y="208">Word and Excel</text><text x="980" y="226">requirements,</text><text x="980" y="244">risks, matrices</text>
+  </g>
+  <g font-size="12" fill="#44546a" text-anchor="middle">
+    <text x="120" y="262">no overlap: keep</text><text x="290" y="262">no overlap: keep</text>
+    <text x="470" y="262">partial: keep or coexist</text>
+    <text x="640" y="262">overlap on the SBOM only</text>
+  <text x="820" y="262">full: can replace</text><text x="980" y="262">full: can replace</text>
+  </g>
+  <text x="550" y="310" font-size="13" fill="#44546a" text-anchor="middle">Position depends on how you use the tool, not on the product name.</text>
+</svg>

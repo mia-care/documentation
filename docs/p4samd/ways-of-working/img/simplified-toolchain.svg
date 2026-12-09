@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1100 360" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>A toolchain before and after replacing overlapping tools</title>
+  <defs><marker id="d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1890FF"/></marker></defs>
+  <rect width="1100" height="360" fill="#ffffff" rx="12"/>
+  <text x="250" y="36" font-size="16" font-weight="700" fill="#0b2a4a" text-anchor="middle">Before: tools doing the same job in pieces</text>
+  <text x="850" y="36" font-size="16" font-weight="700" fill="#0b2a4a" text-anchor="middle">After: overlapping tools replaced</text>
+  <g fill="#fff6e5" stroke="#f0b24a" stroke-width="1.5">
+    <rect x="50" y="60" width="400" height="44" rx="8"/><rect x="50" y="114" width="400" height="44" rx="8"/>
+    <rect x="50" y="168" width="400" height="44" rx="8"/><rect x="50" y="222" width="400" height="44" rx="8"/>
+  </g>
+  <g fill="#f3f5f8" stroke="#c5ced9" stroke-width="1.5">
+    <rect x="50" y="282" width="190" height="44" rx="8"/><rect x="260" y="282" width="190" height="44" rx="8"/>
+  </g>
+  <g font-size="13.5" font-weight="600" fill="#0b2a4a" text-anchor="middle">
+    <text x="250" y="87">Jira project used only for requirements</text>
+    <text x="250" y="141">Spreadsheet risk register</text>
+    <text x="250" y="195">Traceability matrix, kept by hand</text>
+    <text x="250" y="249">Word documents compiled per release</text>
+    <text x="145" y="309">Git and CI</text><text x="355" y="309">Sprint board</text>
+  </g>
+  <path d="M470 200 L630 200" stroke="#1890FF" stroke-width="3" fill="none" marker-end="url(#d)"/>
+  <rect x="650" y="60" width="400" height="206" rx="12" fill="#e8f3ff" stroke="#1890FF" stroke-width="1.5"/>
+  <text x="850" y="92" font-size="15" font-weight="700" fill="#1366b3" text-anchor="middle">P4SaMD</text>
+  <g font-size="13.5" fill="#0b2a4a" text-anchor="middle">
+    <text x="850" y="128">Requirements with a lifecycle</text>
+    <text x="850" y="158">Risks and control measures</text>
+    <text x="850" y="188">Live traceability and coverage</text>
+    <text x="850" y="218">Versions and generated documents</text>
+    <text x="850" y="248">Audit trail on every change</text>
+  </g>
+  <g fill="#f3f5f8" stroke="#c5ced9" stroke-width="1.5">
+    <rect x="650" y="282" width="190" height="44" rx="8"/><rect x="860" y="282" width="190" height="44" rx="8"/>
+  </g>
+  <g font-size="13.5" font-weight="600" fill="#0b2a4a" text-anchor="middle">
+    <text x="745" y="309">Git and CI</text><text x="955" y="309">Sprint board</text>
+  </g>
+</svg>

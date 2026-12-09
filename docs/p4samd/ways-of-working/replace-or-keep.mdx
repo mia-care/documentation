@@ -1,0 +1,78 @@
+---
+id: replace-or-keep
+title: What P4SaMD Can Replace and What to Keep
+sidebar_label: Replace or Keep a Tool
+slug: replace-or-keep
+---
+
+import { NextSteps } from '@site/src/components/StepGuide';
+
+P4SaMD does not replace any of your tools by default. You can adopt it next to your current toolchain and change nothing else.
+
+It does overlap with some tools that medical device teams commonly use. Where a tool does only what P4SaMD already does, you can retire it and simplify your toolchain. This page helps you decide, tool by tool.
+
+## The principle
+
+Whether a tool can be replaced depends on **how much of what you use it for overlaps with P4SaMD**, not on the product name. The same tool can be essential in one team and redundant in another.
+
+![Tools ordered from no overlap to full overlap with P4SaMD](./img/overlap-spectrum.svg)
+
+P4SaMD governs the regulated software lifecycle. It holds:
+
+- requirements with a controlled lifecycle and an approval trail;
+- risks and control measures following ISO 14971;
+- software items, safety classes and SOUP, with an SBOM generated from your repository;
+- test cases and verification evidence, including unit test reports pulled from CI;
+- traceability between all of the above, with coverage visible at a glance;
+- versions that baseline the product at each release, and regulatory documents generated from the data.
+
+It does not manage your source code, build your software, plan your sprints, or act as your quality management system. Anything you use a tool for **beyond** the list above stays where it is.
+
+## Tool by tool
+
+| If you use... | ...only for | Overlap | Recommendation |
+|---|---|---|---|
+| Jira or a similar tracker | Holding requirements | Full | Replace. Move the requirements into P4SaMD and retire the project, or keep placeholders if other teams link to them. |
+| Jira or a similar tracker | Backlog, sprints, bugs and estimates | None | Keep. Follow [P4SaMD and Jira](./jira.mdx). |
+| Jira or a similar tracker | Both | Partial | Keep the tracker for work execution and move the requirements to P4SaMD. |
+| An ALM such as Polarion, Codebeamer or Jama | Plain requirements for work items, without custom workflows, validated integrations or reuse across products | Full | Replace, if nothing else depends on it. |
+| An ALM | Validated workflows, integrations, variants or reuse across many products | Partial | Keep, or run both with clear ownership. Follow [P4SaMD and ALMs](./alm-tools.mdx). |
+| Word or Excel | Requirements, risk registers or traceability matrices | Full | Replace. Import them once and retire the files. |
+| Word | Release documentation compiled by hand | Full | Replace with [generated documents](../handbook/documentation_hub.md). |
+| A standalone SBOM or SCA scanner | Producing the SBOM for compliance | On the artifact | Replace for the SBOM itself, keep it if you rely on it for other security checks. |
+| Git provider and CI | Source code and builds | None | Keep. P4SaMD reads from them. |
+| An eQMS | Quality management system records | None | Keep. P4SaMD does not replace an eQMS. |
+
+A tool that appears in the "Full" rows is a candidate, not an obligation. Replace it when retiring it saves cost or effort and nothing else relies on it.
+
+## What simplification looks like
+
+![A toolchain before and after replacing tools that overlap with P4SaMD](./img/simplified-toolchain.svg)
+
+A team that kept requirements in a dedicated Jira project, risks in a spreadsheet, a traceability matrix in another file and release documents in Word was maintaining the same links in four places. After the move, those links exist once, in P4SaMD, and the documents are generated from them. Git, CI and the sprint board are untouched.
+
+## How to decide
+
+Ask these questions for each tool, in this order.
+
+1. **What do we use it for today?** List the actual uses, not the product's features.
+2. **Is each use on P4SaMD's list above?** If every use is, the tool is a candidate for replacement. If some are not, the tool stays for those.
+3. **Does anything else depend on it?** Other teams, integrations, validated workflows, contractual obligations or a customer audit that references it.
+4. **Is it part of a validated system in your quality management system?** If yes, retiring it may require a change to your procedures. Involve your quality lead before you decide.
+5. **Can we migrate the content?** Requirements and risks can be loaded with [CSV import](../handbook/requirements.mdx#csv-import), [risk import](../handbook/risks.md#import-and-export) or an AI assistant through [MCP](../mcp/overview.md). Keep the original identifier on each migrated item.
+
+## Replacing a tool safely
+
+- **Migrate before you retire.** Import the content, check it, and only then switch the tool to read-only.
+- **Keep the old identifiers.** A label such as `jira:PROJ-123` on each migrated item keeps old references resolvable.
+- **Archive, do not delete.** Keep the retired tool's export for as long as your records retention policy requires.
+- **Update your procedures.** Your Software Development Plan and related procedures should name P4SaMD as the system of record for the migrated item types.
+- **Pilot first.** Replace the tool for one product, confirm the process works, then extend.
+
+If you are not sure, start by adopting P4SaMD next to the tool, as described in [Existing Product and Toolchain](./existing-product.mdx). You can retire the tool later, once you see how much of it is no longer used.
+
+<NextSteps items={[
+  { icon: '🚀', label: 'Adopt P4SaMD for an existing product', to: '../existing-product' },
+  { icon: '🔗', label: 'Work next to Jira', to: '../jira' },
+  { icon: '🏛️', label: 'Work next to a full ALM', to: '../alm-tools' },
+]} />

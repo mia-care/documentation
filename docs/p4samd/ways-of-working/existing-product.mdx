@@ -9,7 +9,7 @@ import { NextSteps } from '@site/src/components/StepGuide';
 
 Many teams come to P4SaMD with a product that is already certified, on the market or well into development, and with a toolchain they trust: a Git provider, a CI pipeline, a work tracker such as Jira or an ALM such as Polarion or Codebeamer, test frameworks and a folder of approved documents. This page answers the question those teams ask first: **"I already have my product and my toolchain. How do I use P4SaMD?"**
 
-The short answer is that you do not replace anything. P4SaMD sits next to your tools, reads what they already produce, and becomes the controlled record of requirements, risks, architecture, verification evidence and releases.
+The short answer is that you do not have to replace anything. P4SaMD sits next to your tools, reads what they already produce, and becomes the controlled record of requirements, risks, architecture, verification evidence and releases. Where one of your tools does only what P4SaMD does, you can retire it and simplify your toolchain: see [What P4SaMD Can Replace and What to Keep](./replace-or-keep.mdx).
 
 ## The journey at a glance
 
@@ -42,7 +42,7 @@ The stages are the same for both cases. What changes is the emphasis.
 
 ![How the existing toolchain connects to P4SaMD](./img/toolchain-map.svg)
 
-Nothing in the left column has to move. Developers keep their repositories, pipelines and boards. P4SaMD takes the outputs and gives them a regulatory structure: lifecycle states, traceability, versions and an audit trail.
+Nothing in the left column has to move. Developers keep their repositories, pipelines and boards. Some tools can also be retired when they only duplicate P4SaMD, such as a project used only to hold requirements; see [Replace or Keep a Tool](./replace-or-keep.mdx). P4SaMD takes the outputs and gives them a regulatory structure: lifecycle states, traceability, versions and an audit trail.
 
 ## Stage 1: Assess where you stand
 
@@ -127,18 +127,9 @@ From then on the loop is the same for every release:
 
 For a certified product, this is what turns every future change into a traceable delta against the certified state.
 
-## Common questions
-
-**Do we have to stop using Jira, an ALM, GitLab or GitHub?** No. They keep their role. See [P4SaMD and Jira](./jira.mdx) and [P4SaMD and ALMs](./alm-tools.mdx).
-
-**Do we have to rewrite our approved documents?** No. Import them as they are and let the gap analysis show what is missing. Replace a document only when a change requires it.
-
-**Can we start with one product or one software item?** Yes. Many teams pilot with a single project, connect one repository and one CI job, and expand once the loop is familiar.
-
-**What if we have no CI results in JUnit format?** Record test results manually on the Verification page, or add a JUnit report step to the job. Automatic acquisition currently supports GitLab and GitHub Actions only.
-
 <NextSteps items={[
   { icon: '🔍', label: 'Start the Brownfield Import', to: '../../handbook/brownfield/overview' },
+  { icon: '🔁', label: 'Decide what to replace', to: '../replace-or-keep' },
   { icon: '🔗', label: 'Connect Jira', to: '../jira' },
   { icon: '🏛️', label: 'Work next to a full ALM', to: '../alm-tools' },
   { icon: '🔌', label: 'Connect an AI assistant (MCP)', to: '../../mcp/setup' },
