@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>How an existing toolchain connects to P4SaMD</title>
+  <defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1890FF"/></marker></defs>
+  <rect width="1100" height="470" fill="#ffffff" rx="12"/>
+  <text x="190" y="38" font-size="16" font-weight="700" fill="#0b2a4a" text-anchor="middle">Your toolchain (unchanged)</text>
+  <text x="910" y="38" font-size="16" font-weight="700" fill="#0b2a4a" text-anchor="middle">P4SaMD (governs the lifecycle)</text>
+  <g fill="#f3f5f8" stroke="#c5ced9" stroke-width="1.5">
+    <rect x="40" y="60" width="300" height="64" rx="10"/><rect x="40" y="145" width="300" height="64" rx="10"/>
+    <rect x="40" y="230" width="300" height="64" rx="10"/><rect x="40" y="315" width="300" height="64" rx="10"/>
+    <rect x="40" y="400" width="300" height="48" rx="10"/>
+  </g>
+  <g fill="#e8f3ff" stroke="#1890FF" stroke-width="1.5">
+    <rect x="760" y="60" width="300" height="64" rx="10"/><rect x="760" y="145" width="300" height="64" rx="10"/>
+    <rect x="760" y="230" width="300" height="64" rx="10"/><rect x="760" y="315" width="300" height="64" rx="10"/>
+    <rect x="760" y="400" width="300" height="48" rx="10"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#0b2a4a" text-anchor="middle">
+    <text x="190" y="88">Git provider</text><text x="190" y="173">CI pipeline</text>
+    <text x="190" y="258">ALM (Jira or similar)</text><text x="190" y="343">Existing documents and spreadsheets</text>
+    <text x="190" y="429">Developer tools and AI assistants</text>
+    <text x="910" y="88">Software items and SOUP</text><text x="910" y="173">Verification evidence</text>
+    <text x="910" y="258">Requirements and traceability</text><text x="910" y="343">Risks and control measures</text>
+    <text x="910" y="429">Versions and documents</text>
+  </g>
+  <g font-size="12.5" fill="#44546a" text-anchor="middle">
+    <text x="190" y="106">Source code stays here</text><text x="190" y="191">Builds and tests stay here</text>
+    <text x="190" y="276">Backlog and sprints stay here</text><text x="190" y="361">Source material, imported once</text>
+    <text x="910" y="106">Architecture, safety class, SBOM</text><text x="910" y="191">Unit test reports, manual tests</text>
+    <text x="910" y="276">URS, SRS, links to tests and risks</text><text x="910" y="361">ISO 14971 register, residual risk</text>
+  </g>
+  <g stroke="#1890FF" stroke-width="2.2" fill="none" marker-end="url(#b)">
+    <line x1="340" y1="92" x2="755" y2="92"/>
+    <line x1="340" y1="177" x2="755" y2="177"/>
+    <line x1="340" y1="262" x2="755" y2="262"/>
+    <line x1="340" y1="347" x2="755" y2="347"/>
+    <line x1="340" y1="424" x2="755" y2="424"/>
+  </g>
+  <g font-size="12.5" fill="#1366b3" font-weight="600" text-anchor="middle">
+    <text x="548" y="84">repository link, server-side SBOM scan</text>
+    <text x="548" y="169">scheduled JUnit pull (GitLab, GitHub Actions)</text>
+    <text x="548" y="254">stable IDs on stories, optional placeholders</text>
+    <text x="548" y="339">CSV import, Brownfield Import, MCP assistant</text>
+    <text x="548" y="416">MCP server, your own account and role</text>
+  </g>
+</svg>

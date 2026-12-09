@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1100 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif">
+  <title>The six stages of bringing an existing product into P4SaMD</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1890FF"/></marker></defs>
+  <rect width="1100" height="250" fill="#ffffff" rx="12"/>
+  <line x1="95" y1="70" x2="1005" y2="70" stroke="#1890FF" stroke-width="3" marker-end="url(#a)"/>
+  <g fill="#1890FF">
+    <circle cx="95" cy="70" r="24"/><circle cx="273" cy="70" r="24"/><circle cx="451" cy="70" r="24"/>
+    <circle cx="629" cy="70" r="24"/><circle cx="807" cy="70" r="24"/><circle cx="985" cy="70" r="24"/>
+  </g>
+  <g fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">
+    <text x="95" y="77">1</text><text x="273" y="77">2</text><text x="451" y="77">3</text>
+    <text x="629" y="77">4</text><text x="807" y="77">5</text><text x="985" y="77">6</text>
+  </g>
+  <g font-size="16" font-weight="700" fill="#0b2a4a" text-anchor="middle">
+    <text x="95" y="130">Assess</text><text x="273" y="130">Set up</text><text x="451" y="130">Bring in</text>
+    <text x="629" y="130">Connect</text><text x="807" y="130">Close gaps</text><text x="985" y="130">Baseline</text>
+  </g>
+  <g font-size="13" fill="#44546a" text-anchor="middle">
+    <text x="95" y="156">Brownfield Import</text><text x="95" y="174">gap analysis</text>
+    <text x="273" y="156">Create the product</text><text x="273" y="174">and its project</text>
+    <text x="451" y="156">Requirements, risks,</text><text x="451" y="174">architecture, SOUP</text>
+    <text x="629" y="156">Git, CI, test results,</text><text x="629" y="174">your ALM</text>
+    <text x="807" y="156">Work the remediation</text><text x="807" y="174">plan</text>
+    <text x="985" y="156">First version,</text><text x="985" y="174">generated documents</text>
+  </g>
+  <text x="550" y="222" font-size="13" fill="#44546a" text-anchor="middle">Stages 3 to 5 overlap in practice: connect the toolchain early, fill the gaps as you go.</text>
+</svg>

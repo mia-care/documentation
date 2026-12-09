@@ -23,6 +23,11 @@
           "id": "p4samd/ways-of-working/alm-tools",
           "label": "P4SaMD and ALMs",
           "type": "doc"
+        },
+        {
+          "id": "p4samd/ways-of-working/existing-product",
+          "label": "Existing Product and Toolchain",
+          "type": "doc"
         }
       ]
     },
