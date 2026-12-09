@@ -1933,16 +1933,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/cspell-bundled-dicts@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-bundled-dicts@npm:10.5.2"
+"@cspell/cspell-bundled-dicts@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-bundled-dicts@npm:10.7.0"
   dependencies:
     "@cspell/dict-ada": ^4.1.1
     "@cspell/dict-al": ^1.1.1
     "@cspell/dict-aws": ^4.0.17
     "@cspell/dict-bash": ^4.2.3
     "@cspell/dict-companies": ^3.2.14
-    "@cspell/dict-cpp": ^7.2.0
+    "@cspell/dict-cpp": ^7.2.1
     "@cspell/dict-cryptocurrencies": ^5.0.5
     "@cspell/dict-csharp": ^4.0.8
     "@cspell/dict-css": ^4.1.2
@@ -1952,7 +1952,7 @@ __metadata:
     "@cspell/dict-docker": ^1.1.17
     "@cspell/dict-dotnet": ^5.0.15
     "@cspell/dict-elixir": ^4.0.8
-    "@cspell/dict-en-common-misspellings": ^2.2.6
+    "@cspell/dict-en-common-misspellings": ^2.2.7
     "@cspell/dict-en-gb-mit": ^3.1.32
     "@cspell/dict-en_us": ^4.4.43
     "@cspell/dict-filetypes": ^3.0.18
@@ -1962,7 +1962,7 @@ __metadata:
     "@cspell/dict-fullstack": ^3.2.9
     "@cspell/dict-gaming-terms": ^1.1.3
     "@cspell/dict-git": ^3.1.1
-    "@cspell/dict-golang": ^6.0.29
+    "@cspell/dict-golang": ^6.0.30
     "@cspell/dict-google": ^1.0.9
     "@cspell/dict-haskell": ^4.0.6
     "@cspell/dict-html": ^4.0.16
@@ -1978,17 +1978,17 @@ __metadata:
     "@cspell/dict-markdown": ^2.0.18
     "@cspell/dict-monkeyc": ^1.1.2
     "@cspell/dict-node": ^5.0.9
-    "@cspell/dict-npm": ^5.2.56
+    "@cspell/dict-npm": ^5.2.59
     "@cspell/dict-php": ^4.1.3
     "@cspell/dict-powershell": ^5.0.17
     "@cspell/dict-public-licenses": ^2.0.17
-    "@cspell/dict-python": ^4.5.3
+    "@cspell/dict-python": ^4.5.4
     "@cspell/dict-r": ^2.1.1
     "@cspell/dict-ruby": ^5.1.4
     "@cspell/dict-rust": ^4.1.2
     "@cspell/dict-scala": ^5.0.11
     "@cspell/dict-shell": ^1.2.0
-    "@cspell/dict-software-terms": ^5.4.9
+    "@cspell/dict-software-terms": ^5.4.11
     "@cspell/dict-sql": ^2.2.1
     "@cspell/dict-svelte": ^1.0.7
     "@cspell/dict-swift": ^2.0.6
@@ -1996,62 +1996,62 @@ __metadata:
     "@cspell/dict-typescript": ^3.2.3
     "@cspell/dict-vue": ^3.0.5
     "@cspell/dict-zig": ^1.0.0
-  checksum: c4adc8b47f2510e7539d237b44c3320093e8d121dee697e4562f4b59dc0dd3a988742c4ddb25c1d7f7777a27a902d631f40077949de0388b7124267ac49d37ff
+  checksum: 4ae4c6f576a83142e0f744d8ba26bce820d2d2324b8f55f32348f8b4ab0bf7bdc598de45a7e376c4e36e18e76ffd59c963a6fe4ac781a206abed1a99bb3c94f8
   languageName: node
   linkType: hard
 
-"@cspell/cspell-json-reporter@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-json-reporter@npm:10.5.2"
+"@cspell/cspell-json-reporter@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-json-reporter@npm:10.7.0"
   dependencies:
-    "@cspell/cspell-types": 10.5.2
-  checksum: 6d4ae94c24f50f6f5b45a780899afb5e39a638b5bd7619e187ca2f7fe26df0bde6e457c409fdb9cdd4399fea56c7ed3952e40c55badbc2431e726c5f15121857
+    "@cspell/cspell-types": 10.7.0
+  checksum: 5574c57abc8d20f7464abc9b6462d7f9d19b5ec143a8944fd77a16a657c8898d5d4b538532f5eb2c43e2109b8292161f73764b372d1a7f59ce5bf1569aab99d6
   languageName: node
   linkType: hard
 
-"@cspell/cspell-performance-monitor@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-performance-monitor@npm:10.5.2"
-  checksum: cd1a9174dabb4655cda21bea2666557cda903993bd94df64d91c8008c352146bda5f3c5e7a1f40da3774c3ce275bbbc97cae283d70716a2b1196641661f9a156
+"@cspell/cspell-performance-monitor@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-performance-monitor@npm:10.7.0"
+  checksum: 0a3f0ece0c017d938a79ccfc15b720d0ea9dd5bc6264e6406b51e8e3e93a58eff538ba3e3956cf763cc22d3321787dda18295b47d96c64b26a1270c84ee46129
   languageName: node
   linkType: hard
 
-"@cspell/cspell-pipe@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-pipe@npm:10.5.2"
-  checksum: 62588a417d4add45008e7b4a6fe39b10149e925e9560f52861352b3dabed36bc0c50a934367122a0f4262ae1ed1c534421f660ca080efa0610bf5e6e0635f2c8
+"@cspell/cspell-pipe@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-pipe@npm:10.7.0"
+  checksum: 233da39da766a55b9ff7fd0b9eed3be1f361fd4c4d7537fea8f459662244faf1f79a3688e3ba4e75240802444d4c0614a840c506de0d5d00a0fdc90a5371490e
   languageName: node
   linkType: hard
 
-"@cspell/cspell-resolver@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-resolver@npm:10.5.2"
+"@cspell/cspell-resolver@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-resolver@npm:10.7.0"
   dependencies:
     global-directory: ^5.0.0
-  checksum: de1a104933631bdfee1980141cd025f5bcff0728728b09c5ce61d78fdfeed6fee2758d687d754ffb49798d893f3698e3faf1d5d1a49a300d9f5a9871afefec2f
+  checksum: 3f23b0a2e3a8aa333c49f9a0d0e4db4ec9d1dead51372996cdd4a3133f9eaf4f2b3646bdc7de5354bca11d5913814348b33f7569e6beccf489d14ca4761fa460
   languageName: node
   linkType: hard
 
-"@cspell/cspell-service-bus@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-service-bus@npm:10.5.2"
-  checksum: 3f1acfafa0f91f325f329de345f0605569194da0cab4e54d03eff3c89ba996d0e77155953c7ca35833d44c0139770210a9b3ebdadd80a543f03f920aa96e421d
+"@cspell/cspell-service-bus@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-service-bus@npm:10.7.0"
+  checksum: 1c97673d1a16cbd2bf36e38c5c230c5c139824b3c44e6bc6392f9f8eeeef49d740c839c0e7e95174c7bf0bad144df4a04ebbb4a5a19d7f60139d2ddac7aa15e2
   languageName: node
   linkType: hard
 
-"@cspell/cspell-types@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-types@npm:10.5.2"
-  checksum: a240f8fb95963dce787a285152acf4201757c47df64e4cc35691ebffbe1c4bdcc701f77bdc828c6941d40278c0396a62d70fcc7cd7753b0664e03ac263cc69b9
+"@cspell/cspell-types@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-types@npm:10.7.0"
+  checksum: 3dd32733453725802c5b0a7182910406cad1318400ee51983f82bf6df44e5cb34dedf131563d4e9e6c2bc675598c0713010c996e1797cefc5e9b81a6414983f8
   languageName: node
   linkType: hard
 
-"@cspell/cspell-worker@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/cspell-worker@npm:10.5.2"
+"@cspell/cspell-worker@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/cspell-worker@npm:10.7.0"
   dependencies:
-    cspell-lib: 10.5.2
-  checksum: 53ad6a52957ec59e677daa57f55da9ab701197c58927c73d79a6789fb578d4595219f12eda09128b130537fb815f164b9ce9a888800bf552fd6221173f91e50c
+    cspell-lib: 10.7.0
+  checksum: ecac8ba574d1acacf7dd7f3d15e0a2e6e6c78f20e01a838281ccb194c7868e355b030d7881415bc5fa993127586075a74488b74b085e79c4d4ecc0b420a7f13f
   languageName: node
   linkType: hard
 
@@ -2092,10 +2092,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/dict-cpp@npm:^7.2.0":
-  version: 7.2.0
-  resolution: "@cspell/dict-cpp@npm:7.2.0"
-  checksum: 03105a55fa06cb6cb2c4338550616228eb1fedeb24701c3f4b77ae9215d9b0939bc4a3a2030ab8468072f956aeeaa9834d6bfcaff7ce68659c23260612b1eb12
+"@cspell/dict-cpp@npm:^7.2.1":
+  version: 7.2.1
+  resolution: "@cspell/dict-cpp@npm:7.2.1"
+  checksum: 003abb154c8ac2b9346e7c1cb7a5f2eb6378b793125ee08d8d7468d563150867606f7749fc450bca61281a17f43e2536bae6379a8d8108c286af73c9c5a57bcc
   languageName: node
   linkType: hard
 
@@ -2162,10 +2162,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/dict-en-common-misspellings@npm:^2.2.6":
-  version: 2.2.6
-  resolution: "@cspell/dict-en-common-misspellings@npm:2.2.6"
-  checksum: 05fbb63a4b928506ac8293e39228bacd535af7d312a4e489d2938bb429d61c50cd61590f25c7ff3b4a29d18c93bc3b5ec7e30f2e7aebc59f5909a1b381b8e85f
+"@cspell/dict-en-common-misspellings@npm:^2.2.7":
+  version: 2.2.7
+  resolution: "@cspell/dict-en-common-misspellings@npm:2.2.7"
+  checksum: e1d931e63993acdfe42b5ff4944171e237e93b3bf4f7d15f1b12c6b8d70339208ba34a0ac21a1700e4c2add07b5e70bced09144ee3347d636fbb28dc3884d7e3
   languageName: node
   linkType: hard
 
@@ -2232,10 +2232,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/dict-golang@npm:^6.0.29":
-  version: 6.0.29
-  resolution: "@cspell/dict-golang@npm:6.0.29"
-  checksum: 11fa62f4b71d7f6f0682df683831b035866d30d2a2d147ee6f070c0237bf5039dfadab22bc49e1f12d5a7505940a5328073b2800c12005bb260612de52e9824f
+"@cspell/dict-golang@npm:^6.0.30":
+  version: 6.0.30
+  resolution: "@cspell/dict-golang@npm:6.0.30"
+  checksum: ead2a81af9c36098c9b59d6b1ff7811cca4de83c355327cf649a8ea62d04baac4813487e4158c4fb19a9d0b04578af64dc353b5a6aa5559ac9927e212ab9ce57
   languageName: node
   linkType: hard
 
@@ -2349,10 +2349,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/dict-npm@npm:^5.2.56":
-  version: 5.2.56
-  resolution: "@cspell/dict-npm@npm:5.2.56"
-  checksum: 7f07babd673159dcba0011aa93acee5c2dd52390d37e854003127aa1b1c074d80ea8ab464933053fa0246aa309ad4d2740efb54b4a9c3885dba55bda9e88d191
+"@cspell/dict-npm@npm:^5.2.59":
+  version: 5.2.59
+  resolution: "@cspell/dict-npm@npm:5.2.59"
+  checksum: f4d35287ec041d42bfda27973f9a9245866efd0723e7cf1b941ef0bc43f171e1b185f36890697b0e839d6c46d0c2fe3d475a3681bcfacc15ed4db407574c025d
   languageName: node
   linkType: hard
 
@@ -2377,12 +2377,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/dict-python@npm:^4.5.3":
-  version: 4.5.3
-  resolution: "@cspell/dict-python@npm:4.5.3"
+"@cspell/dict-python@npm:^4.5.4":
+  version: 4.5.4
+  resolution: "@cspell/dict-python@npm:4.5.4"
   dependencies:
     "@cspell/dict-data-science": ^2.0.17
-  checksum: 9a8e3c3d7a7799c798e872766eaa8edfbfbaa037356d61094ef229a76f1fc7ddf7472aef20869cee6d200c0b87c4ff947beed6c36e38474c8bfcb1f296a79b58
+  checksum: 808625a7961bd11a4440cf4ff84ba23015dffab5cb87677e39c9d681b6f6467e8bfe6e1a7dd07b7b57735126e6e45fdef8e5a4b2e4d4d4a7af804db3f7c6e4a1
   languageName: node
   linkType: hard
 
@@ -2421,10 +2421,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/dict-software-terms@npm:^5.4.9":
-  version: 5.4.9
-  resolution: "@cspell/dict-software-terms@npm:5.4.9"
-  checksum: b8e0481918b1127e1becc7f34ee0fcee0f7e33e70ad6808fa8a8c8a649645d862ef379e9a795ff48cae024432345e6c5c6e07227df2841456003b1aa552fd592
+"@cspell/dict-software-terms@npm:^5.4.11":
+  version: 5.4.11
+  resolution: "@cspell/dict-software-terms@npm:5.4.11"
+  checksum: e8c1bbf0d6d09f4f7d73b5893f4b5bfd37de5ff2febf58a8a1d825aff15d1edc8c31ba71904b8ca35556c9f741b2eec85299fe8d7cc1bfeacb345a1d384f9bdf
   languageName: node
   linkType: hard
 
@@ -2477,41 +2477,36 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cspell/dynamic-import@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/dynamic-import@npm:10.5.2"
+"@cspell/dynamic-import@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/dynamic-import@npm:10.7.0"
   dependencies:
-    "@cspell/url": 10.5.2
+    "@cspell/url": 10.7.0
     import-meta-resolve: ^4.2.0
-  checksum: 73f9c6ac8ae704d4dd50dbd6ef6e06c6475b0def3ffc22788298aeeb20aeab51b7b007fe02c6c86feafa8cffd82690577c191e83c9bcf34083c6f704c4b131f5
+  checksum: f1a09a54267a202eca3dbc09ec56ccd4404a116481f169b4048567f0995f5f24636b178b960912778dded2dfde525d1d82389e885a7e6120a21dfc41b1bee692
   languageName: node
   linkType: hard
 
-"@cspell/filetypes@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/filetypes@npm:10.5.2"
-  checksum: 4d677309ecfb535761bd79272513c498be39c810b06dfa02ae16ca5ce6f9099a7fef7de30de4dc45038c1bc3a46a6e8a5d4ff3ae4c8c80245ba69e3f61c542fe
+"@cspell/filetypes@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/filetypes@npm:10.7.0"
+  dependencies:
+    "@streetsidesoftware/auto-resolve-map": ^1.0.0
+  checksum: 3326306e1c72f9d79beb97d176fb30ba10d6c79e2450c2b114a4584da27bc9eb256549d5292aca31fbca39936605ff5cc74e767aecc35d6b0a5dc7e7859f6629
   languageName: node
   linkType: hard
 
-"@cspell/rpc@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/rpc@npm:10.5.2"
-  checksum: 5e0218f2f089c7790610645001d7ccb828750a94c27c6ab728b648a98e280b31259c9d3b40a8939c72dbb01e82bcbcbbe40d048f7fc79dc6a1586e575b44e081
+"@cspell/rpc@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/rpc@npm:10.7.0"
+  checksum: fdc439b4124f825d3ec95e6a1434046ad10586a3a52fcb28ccf0cfe22b3806c09e7d983d64d89d5a1a41637af8fe89e2f35325f668eaa8995e5955d4b489bd25
   languageName: node
   linkType: hard
 
-"@cspell/strong-weak-map@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/strong-weak-map@npm:10.5.2"
-  checksum: 5003f346add07c268c6ef61b74ccfbd75db48581809ab262e8c2d9ad7fd8b99e961dc06333d5159829ceaaf3bc776e495ff4ecd3692c24da07387943e97b0b1e
-  languageName: node
-  linkType: hard
-
-"@cspell/url@npm:10.5.2":
-  version: 10.5.2
-  resolution: "@cspell/url@npm:10.5.2"
-  checksum: 7afa3b8e101d27c6f6ee6371b3fdd83556b3f2e22f99776bd59c12254fd20072b639b1ab2b9936ea22911b6a6ed637c32531c500b975cad687037b7b6d059c46
+"@cspell/url@npm:10.7.0":
+  version: 10.7.0
+  resolution: "@cspell/url@npm:10.7.0"
+  checksum: 0121022db383240ef1e7ec460c3e320317d1c4b5ba35e819a6e048683730df2794bb2b263439ecd7c911c705a6ce9a37bf2eda03e49db360a190e256e6bd9d37
   languageName: node
   linkType: hard
 
@@ -4629,6 +4624,13 @@ __metadata:
     micromark-util-character: ^1.1.0
     micromark-util-symbol: ^1.0.1
   checksum: c96f1533d09913c57381859966f10a706afd8eb680923924af1c451f3b72f22c31e394028d7535131c10f8682d3c60206da95c50fb4f016fbbd04218c853cc88
+  languageName: node
+  linkType: hard
+
+"@streetsidesoftware/auto-resolve-map@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@streetsidesoftware/auto-resolve-map@npm:1.0.0"
+  checksum: 020af1d9a5baf892f42d3dcaba2d1fc0c7dc372a7622014fdfd0d8faf886dbee6662bf3dd1e46217f5d1b809e0cd845587539cfdb788185b087ee9f3f52764c2
   languageName: node
   linkType: hard
 
@@ -7428,96 +7430,97 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cspell-config-lib@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-config-lib@npm:10.5.2"
+"cspell-config-lib@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-config-lib@npm:10.7.0"
   dependencies:
-    "@cspell/cspell-types": 10.5.2
+    "@cspell/cspell-types": 10.7.0
     comment-json: ^5.0.0
     smol-toml: ^1.9.1
     yaml: ^2.9.1
-  checksum: 5904d1ded24eaa3038afe6615024bf98795e0df73e2c39aa2a98d404cfa6c410560d778fbcf9fa4d6b56ab7d52d6822646a8c6a03fb5a5fffeda9feccd87b804
+  checksum: 70985ec82bc3209a38648bc61e13a04c048d37304f3550d20839d37dece098d72f6d193ef36b5babb580b9e3f7d98dc6a56bea0ce2788af4a54d4f718ea90691
   languageName: node
   linkType: hard
 
-"cspell-dictionary@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-dictionary@npm:10.5.2"
+"cspell-dictionary@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-dictionary@npm:10.7.0"
   dependencies:
-    "@cspell/cspell-performance-monitor": 10.5.2
-    "@cspell/cspell-pipe": 10.5.2
-    "@cspell/cspell-types": 10.5.2
-    cspell-trie-lib: 10.5.2
-    fast-equals: ^6.2.2
-  checksum: e354b6d6f3bc4606b58395acdd2296c0c13e2aea5eb9597972680d88f815f1556314789fcd0f0f268d05e8e17ed358c2bf743acd1805daa8a2e3a766d9277bc8
+    "@cspell/cspell-performance-monitor": 10.7.0
+    "@cspell/cspell-pipe": 10.7.0
+    "@cspell/cspell-types": 10.7.0
+    "@streetsidesoftware/auto-resolve-map": ^1.0.0
+    cspell-trie-lib: 10.7.0
+    fast-equals: ^6.4.2
+  checksum: a72f5f01f81d4acf50b993e5aa893057ffd2e56c246389d1947c9baedb3c2bcf8121dcf9d2545e2daa9403dde474a56fba71a25200f4a88eb0927e42e28831b3
   languageName: node
   linkType: hard
 
-"cspell-gitignore@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-gitignore@npm:10.5.2"
+"cspell-gitignore@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-gitignore@npm:10.7.0"
   dependencies:
-    "@cspell/url": 10.5.2
-    cspell-glob: 10.5.2
-    cspell-io: 10.5.2
+    "@cspell/url": 10.7.0
+    cspell-glob: 10.7.0
+    cspell-io: 10.7.0
   bin:
     cspell-gitignore: bin.mjs
-  checksum: f5fb22d896fdd81450a9ecca5d3665a00f79bfa544b24af9b7e785f3f1c58243a4bb1a2df21bf749970ceeca1cb7e6a1038ec2a73a924df5d087296db383ce68
+  checksum: 01378da257b5b87c619cf28a08707a21205db030296468dd34744f517bb1352eaa115d21d7ed6285e63d85ff36c91c2f7573013132572acbba88dce6daffe6c9
   languageName: node
   linkType: hard
 
-"cspell-glob@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-glob@npm:10.5.2"
+"cspell-glob@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-glob@npm:10.7.0"
   dependencies:
-    "@cspell/url": 10.5.2
+    "@cspell/url": 10.7.0
     picomatch: ^4.0.7
-  checksum: 6e6473cd9227fe62dc9992c9da3e5bc6664150b7e439e888f729514b83752894d8ead9c0d6e0f550b1e014c26c6ae1eedc1c278b70ddeeadbda9da720e497744
+  checksum: 7d5ea4af7c029e52008d404757f8ccd2c699ab2eec919e3b578ae83f0e070424747b739a9192d5ee2f8a0c994ff1c53c31b44a8ce93e2146e73fd81cf7955a56
   languageName: node
   linkType: hard
 
-"cspell-grammar@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-grammar@npm:10.5.2"
+"cspell-grammar@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-grammar@npm:10.7.0"
   dependencies:
-    "@cspell/cspell-pipe": 10.5.2
-    "@cspell/cspell-types": 10.5.2
+    "@cspell/cspell-pipe": 10.7.0
+    "@cspell/cspell-types": 10.7.0
   bin:
     cspell-grammar: bin.mjs
-  checksum: f5a36cb947a47bd638bd0babd69c04605288f52c0461a833695c8a8cfeb9b150253e10c2ed8db547967f71c529213a626ce2670f09fe78609688cbf5d4511c21
+  checksum: b01dd29ebbe08c192977437098b11d6dc4f7b95b70ac07785ce154098a88021d1022ef1bac2d75572a34f9f0f00355de189a8a6f57897c8580f76fe3723114b6
   languageName: node
   linkType: hard
 
-"cspell-io@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-io@npm:10.5.2"
+"cspell-io@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-io@npm:10.7.0"
   dependencies:
-    "@cspell/cspell-service-bus": 10.5.2
-    "@cspell/url": 10.5.2
-  checksum: b1be534c30ec8ce0cb2f4621e8bc9a6a5cce8124519f050abb7d011efd6bf1670b1deff139e79d981ac849007f68dd6295359f65ab4703823eccf99d70bcc5d5
+    "@cspell/cspell-service-bus": 10.7.0
+    "@cspell/url": 10.7.0
+  checksum: 21d6ea3737f24f0af0514af44f23526089019f388af314b84219b7f0510c1df1fd8d24f45f565887b1f599c91b5dd4bb8a64b6cd4b14cfdf68f4d355c04f0f94
   languageName: node
   linkType: hard
 
-"cspell-lib@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-lib@npm:10.5.2"
+"cspell-lib@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-lib@npm:10.7.0"
   dependencies:
-    "@cspell/cspell-bundled-dicts": 10.5.2
-    "@cspell/cspell-performance-monitor": 10.5.2
-    "@cspell/cspell-pipe": 10.5.2
-    "@cspell/cspell-resolver": 10.5.2
-    "@cspell/cspell-types": 10.5.2
-    "@cspell/dynamic-import": 10.5.2
-    "@cspell/filetypes": 10.5.2
-    "@cspell/rpc": 10.5.2
-    "@cspell/strong-weak-map": 10.5.2
-    "@cspell/url": 10.5.2
-    cspell-config-lib: 10.5.2
-    cspell-dictionary: 10.5.2
-    cspell-glob: 10.5.2
-    cspell-grammar: 10.5.2
-    cspell-io: 10.5.2
-    cspell-trie-lib: 10.5.2
+    "@cspell/cspell-bundled-dicts": 10.7.0
+    "@cspell/cspell-performance-monitor": 10.7.0
+    "@cspell/cspell-pipe": 10.7.0
+    "@cspell/cspell-resolver": 10.7.0
+    "@cspell/cspell-types": 10.7.0
+    "@cspell/dynamic-import": 10.7.0
+    "@cspell/filetypes": 10.7.0
+    "@cspell/rpc": 10.7.0
+    "@cspell/url": 10.7.0
+    "@streetsidesoftware/auto-resolve-map": ^1.0.0
+    cspell-config-lib: 10.7.0
+    cspell-dictionary: 10.7.0
+    cspell-glob: 10.7.0
+    cspell-grammar: 10.7.0
+    cspell-io: 10.7.0
+    cspell-trie-lib: 10.7.0
     env-paths: ^4.0.0
     gensequence: ^8.0.8
     import-fresh: ^4.0.1
@@ -7525,48 +7528,48 @@ __metadata:
     vscode-languageserver-textdocument: ^1.0.16
     vscode-uri: ^3.2.0
     xdg-basedir: ^5.1.0
-  checksum: 1f545896a545f98951c4acab72e2fadd7f7bccdb68978d854c7484745563e992a8660cc066de53cbbefe8d43ba30d3978477641c6805f03b9bab77d7a066a9ed
+  checksum: c203a7acc7f0e7ed8151a0ee6ebacda988a0a16615da595960f415137faa9c2065badc30841eee1b51ef051d2d2f9a76795c4b68fb070c2eb35793c1ca13de5e
   languageName: node
   linkType: hard
 
-"cspell-trie-lib@npm:10.5.2":
-  version: 10.5.2
-  resolution: "cspell-trie-lib@npm:10.5.2"
+"cspell-trie-lib@npm:10.7.0":
+  version: 10.7.0
+  resolution: "cspell-trie-lib@npm:10.7.0"
   peerDependencies:
-    "@cspell/cspell-types": 10.5.2
-  checksum: 0a3bdc98c100ddc62488c7734c603c53aa03bbf14c5c37c56300f9deed3eb2650b974c73c7fc33ce0ff7d8fe27b3bbb461f25875539f20b4c12894929479b9de
+    "@cspell/cspell-types": 10.7.0
+  checksum: 3cd5758e33297f742b0e912349b7d887b6d63c3b94f7623e22af5f7b54caed4e2866de77047956fb8a2688fcc5e8ada000d1f7487978f465c2b9a838d77bc6c4
   languageName: node
   linkType: hard
 
-"cspell@npm:^10.5.2":
-  version: 10.5.2
-  resolution: "cspell@npm:10.5.2"
+"cspell@npm:^10.7.0":
+  version: 10.7.0
+  resolution: "cspell@npm:10.7.0"
   dependencies:
-    "@cspell/cspell-json-reporter": 10.5.2
-    "@cspell/cspell-performance-monitor": 10.5.2
-    "@cspell/cspell-pipe": 10.5.2
-    "@cspell/cspell-types": 10.5.2
-    "@cspell/cspell-worker": 10.5.2
-    "@cspell/dynamic-import": 10.5.2
-    "@cspell/url": 10.5.2
+    "@cspell/cspell-json-reporter": 10.7.0
+    "@cspell/cspell-performance-monitor": 10.7.0
+    "@cspell/cspell-pipe": 10.7.0
+    "@cspell/cspell-types": 10.7.0
+    "@cspell/cspell-worker": 10.7.0
+    "@cspell/dynamic-import": 10.7.0
+    "@cspell/url": 10.7.0
     "@streetsidesoftware/unindent": ^1.0.1
     ansi-regex: ^6.6.0
     chalk: ^6.0.1
     chalk-template: ^1.1.3
     commander: ^15.1.0
-    cspell-config-lib: 10.5.2
-    cspell-dictionary: 10.5.2
-    cspell-gitignore: 10.5.2
-    cspell-glob: 10.5.2
-    cspell-io: 10.5.2
-    cspell-lib: 10.5.2
+    cspell-config-lib: 10.7.0
+    cspell-dictionary: 10.7.0
+    cspell-gitignore: 10.7.0
+    cspell-glob: 10.7.0
+    cspell-io: 10.7.0
+    cspell-lib: 10.7.0
     flatted: ^3.4.4
     semver: ^7.8.6
     tinyglobby: ^0.2.17
   bin:
     cspell: bin.mjs
     cspell-esm: bin.mjs
-  checksum: 4b46a858ad8d222e7f1c447201628f93218d0319a517c7ab91285b8e1bda6a869a5876824dbc2926ce252ee73edebad5e66c4e634d32720f416d5ec5514cdd6e
+  checksum: 55e7643a5afbf831a348a05959385ff629b2ca7be06a19a2aba6eab5262bbe18488aa75f165a36a033d46e51d032c8586d3ae091bbb5e2350ea0ce54e8b4cb06
   languageName: node
   linkType: hard
 
@@ -9500,10 +9503,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-equals@npm:^6.2.2":
-  version: 6.2.2
-  resolution: "fast-equals@npm:6.2.2"
-  checksum: 238dcb7c721df28449edf8de8d92e9059a31663504524dcdfc640af000b78f5a194fd5a2deababf077c363d5bf4a3890e42ceb460d6d7fddd88ffe65cf52e43a
+"fast-equals@npm:^6.4.2":
+  version: 6.4.3
+  resolution: "fast-equals@npm:6.4.3"
+  checksum: cd9b15d0a76d4a7d5d74111a73828941786fdee4f82e2360873eac8265d626cf52cbe25a244d55f805c799592340d7a4ab0fc85b60b358c7800914da2bdd1d5b
   languageName: node
   linkType: hard
 
@@ -13442,7 +13445,7 @@ __metadata:
     "@mdx-js/react": ^3.0.0
     "@swc/core": ^1.16.22
     clsx: ^2.1.1
-    cspell: ^10.5.2
+    cspell: ^10.7.0
     eslint: ^10.15.0
     eslint-plugin-react: 7.37.5
     front-matter: ^4.0.2
