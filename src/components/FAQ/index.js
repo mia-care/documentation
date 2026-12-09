@@ -55,7 +55,11 @@ const FAQ_DATA = [
     items: [
       {
         q: "Do we have to stop using Jira, an ALM, GitLab or GitHub?",
-        a: "No. They keep their role. Your work tracker, ALM, Git provider and CI pipeline stay in place. P4SaMD becomes the controlled record of requirements, risks, architecture, verification evidence and releases, and reads what your tools already produce. See the pages P4SaMD and Jira and P4SaMD and ALMs under How to Work with P4SaMD.",
+        a: "No. P4SaMD does not replace any tool by default, and you can adopt it next to your current toolchain. Your Git provider, CI pipeline and the tool you use to plan sprints stay in place, and P4SaMD reads what they already produce. See the pages P4SaMD and Jira and P4SaMD and ALMs under How to Work with P4SaMD.",
+      },
+      {
+        q: "Can P4SaMD replace some of our tools?",
+        a: "Yes, where a tool does only what P4SaMD already does. Whether a tool can be replaced depends on how much of what you use it for overlaps with P4SaMD, not on the product name. If you use Jira only to hold requirements, or an ALM only for plain requirements on work items, without custom workflows or validated integrations, P4SaMD can replace it. The same applies to requirements, risk registers and traceability matrices kept in Word or Excel, and to release documents compiled by hand. Tools used for source code, builds, sprint planning or quality management records are not replaced. See Replace or Keep a Tool under How to Work with P4SaMD.",
       },
       {
         q: "Do we have to rewrite our approved documents?",
