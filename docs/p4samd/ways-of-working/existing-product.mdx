@@ -127,16 +127,6 @@ From then on the loop is the same for every release:
 
 For a certified product, this is what turns every future change into a traceable delta against the certified state.
 
-## Common questions
-
-**Do we have to stop using Jira, an ALM, GitLab or GitHub?** No. They keep their role. See [P4SaMD and Jira](./jira.mdx) and [P4SaMD and ALMs](./alm-tools.mdx).
-
-**Do we have to rewrite our approved documents?** No. Import them as they are and let the gap analysis show what is missing. Replace a document only when a change requires it.
-
-**Can we start with one product or one software item?** Yes. Many teams pilot with a single project, connect one repository and one CI job, and expand once the loop is familiar.
-
-**What if we have no CI results in JUnit format?** Record test results manually on the Verification page, or add a JUnit report step to the job. Automatic acquisition currently supports GitLab and GitHub Actions only.
-
 <NextSteps items={[
   { icon: '🔍', label: 'Start the Brownfield Import', to: '../../handbook/brownfield/overview' },
   { icon: '🔗', label: 'Connect Jira', to: '../jira' },
