@@ -51,6 +51,27 @@ const FAQ_DATA = [
     ],
   },
   {
+    category: "Adopting P4SaMD for an existing product",
+    items: [
+      {
+        q: "Do we have to stop using Jira, an ALM, GitLab or GitHub?",
+        a: "No. They keep their role. Your work tracker, ALM, Git provider and CI pipeline stay in place. P4SaMD becomes the controlled record of requirements, risks, architecture, verification evidence and releases, and reads what your tools already produce. See the pages P4SaMD and Jira and P4SaMD and ALMs under How to Work with P4SaMD.",
+      },
+      {
+        q: "Do we have to rewrite our approved documents?",
+        a: "No. Import them as they are and let the Brownfield gap analysis show what is missing. Replace a document only when a change requires it.",
+      },
+      {
+        q: "Can we start with one product or one software item?",
+        a: "Yes. Many teams pilot with a single project, connect one repository and one CI job, and expand once the loop is familiar.",
+      },
+      {
+        q: "What if we have no CI results in JUnit format?",
+        a: "Record test results manually on the Verification page, or add a JUnit report step to the job. Automatic acquisition currently supports GitLab and GitHub Actions only.",
+      },
+    ],
+  },
+  {
     category: "Artificial Intelligence",
     items: [
       {
