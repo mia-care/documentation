@@ -49,13 +49,13 @@ The settings page lists the following providers, but not every provider works fo
 | **OpenAI** | Supported (GPT and o-series models) | Not supported |
 | **Azure OpenAI** | On request: contact us before configuring it | Not supported |
 | **Google Vertex AI** | Not supported | Not supported |
-| **OpenAI-compatible endpoint** | Supported, see [Using your own AI endpoint](#using-your-own-ai-endpoint) | Only by sharing the Evaluation configuration |
+| **OpenAI with a custom endpoint** | Supported, see [Using your own AI endpoint](#using-your-own-ai-endpoint) | Supported, with its own endpoint or by sharing the Evaluation one |
 
-If you use OpenAI for Evaluation, configure **Anthropic** for the Chat workload, and don't use **Use same configuration as Evaluation**.
+If you use the standard OpenAI provider for Evaluation, configure **Anthropic**, or a custom OpenAI-compatible endpoint, for the Chat workload, and don't use **Use same configuration as Evaluation**.
 
 ### Using your own AI endpoint
 
-If your organization reaches AI models through its own enterprise API gateway, choose the **OpenAI-compatible endpoint** provider for the Evaluation workload. P4SaMD then sends Evaluation requests to your gateway instead of to a provider directly. The endpoint must speak an OpenAI-style API.
+If your organization reaches AI models through its own enterprise API gateway, use an OpenAI-compatible endpoint. In the provider form, choose the **OpenAI** tile, open its **Advanced** section and turn on **Custom endpoint**. P4SaMD then sends requests to your gateway instead of to a provider directly. A saved custom endpoint opens with the OpenAI tile selected and its card reads **OpenAI (custom endpoint)**. You can set it for the Evaluation workload, the Chat workload, or both. The endpoint must speak an OpenAI-style API.
 
 Fill in these fields:
 
@@ -73,13 +73,15 @@ When you save, P4SaMD sends one minimal request to your endpoint to check the ke
 
 A few rules apply:
 
-- If you switch an existing provider to or from **OpenAI-compatible endpoint**, enter the API key again. A stored key never moves to a different kind of provider.
+- If you switch an existing provider to or from a **Custom endpoint**, enter the API key again. A stored key never moves to a different kind of provider.
 - An endpoint that sits on a private network address is refused unless your P4SaMD administrator has approved its host. Ask your administrator if you need this.
 - Your gateway key is stored encrypted, like every other provider key.
 
-#### Sharing the endpoint with Chat
+#### Using an endpoint for Chat
 
-You cannot configure an OpenAI-compatible endpoint for Chat on its own. To let Whisper use it, open the **Chat** workload and choose **Use same configuration as Evaluation**. While Chat shares the endpoint, you cannot change or remove the Evaluation provider. Switch Chat to another provider first.
+The Chat workload can have a custom endpoint of its own, separate from the Evaluation one. Use this when Whisper should reach a different gateway or model than Evaluation. Open the **Chat** workload and fill in the **Custom endpoint** fields as above.
+
+To reuse the Evaluation endpoint instead, choose **Use same configuration as Evaluation**. Changing or removing the Evaluation provider is allowed in every combination, so the Chat workload follows whichever provider you set.
 
 :::info Credential security
 API keys are stored **encrypted at rest (AES-256-GCM)** in the database. They are never returned to the browser; the configuration form only indicates whether a key is currently stored. As of v3.3, every AI-powered evaluation workload (Requirement Quality Score, Brownfield analysis, and Whisper compliance suggestions) uses your organization's own configured **Evaluation** credentials end to end for every request.

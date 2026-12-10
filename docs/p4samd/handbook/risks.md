@@ -125,7 +125,14 @@ Use the search bar to find risks by title or display ID. Sort by sequence number
 From the risk detail view, you can see and manage links to:
 - **Requirements**: which requirements this risk relates to
 - **Test cases**: verification evidence for control measures
+- **Vulnerabilities**: the vulnerability findings this risk could be caused by
 - **History**: a full audit trail of every change, transition, and rationale
+
+### Vulnerabilities linked to a risk
+
+A [vulnerability finding](./vulnerability_detection.md#linking-a-finding-to-risks-and-to-soup) can be linked to the risks it could cause. The **Analysis** tab of the risk lists those findings with their advisory, software item, severity and status, for members who can read System Design. Click a row to open the Security page with that finding expanded.
+
+You can also create a risk from a finding. The risk form opens prefilled with a title, hazard and sequence of events taken from the finding, and the finding is linked when you save. Severity and probability are left for you to set. When you evaluate a finding as **Mitigated**, the control measures of its linked risks can be cited in the rationale.
 
 ## Import and Export
 

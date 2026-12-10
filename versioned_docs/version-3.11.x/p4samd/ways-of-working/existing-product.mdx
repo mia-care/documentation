@@ -1,0 +1,136 @@
+---
+id: existing-product
+title: Adopting P4SaMD for an Existing Product
+sidebar_label: Existing Product and Toolchain
+slug: existing-product
+---
+
+import { NextSteps } from '@site/src/components/StepGuide';
+
+Many teams come to P4SaMD with a product that is already certified, on the market or well into development, and with a toolchain they trust: a Git provider, a CI pipeline, a work tracker such as Jira or an ALM such as Polarion or Codebeamer, test frameworks and a folder of approved documents. This page answers the question those teams ask first: **"I already have my product and my toolchain. How do I use P4SaMD?"**
+
+The short answer is that you do not have to replace anything. P4SaMD sits next to your tools, reads what they already produce, and becomes the controlled record of requirements, risks, architecture, verification evidence and releases. Where one of your tools does only what P4SaMD does, you can retire it and simplify your toolchain: see [What P4SaMD Can Replace and What to Keep](./replace-or-keep.mdx).
+
+## The journey at a glance
+
+![The six stages of the journey: assess, set up, bring in, connect, close gaps, baseline](./img/import-journey.svg)
+
+| Stage | What you do | Result |
+|---|---|---|
+| 1. Assess | Run [Brownfield Import](../handbook/brownfield/overview.mdx) | A compliance score, a gap analysis and a remediation plan |
+| 2. Set up | Create the product and project | Intended use, safety class and frameworks recorded |
+| 3. Bring in | Load what already exists | Requirements, risks, architecture and SOUP in P4SaMD |
+| 4. Connect | Link Git, CI and your ALM | Evidence flows in without manual uploads |
+| 5. Close gaps | Work through the remediation plan | Missing records created under change control |
+| 6. Baseline | Freeze a version and generate documents | An auditable release record |
+
+## Choose your starting point
+
+![Two starting points: already certified or on the market, and under development](./img/starting-points.svg)
+
+The stages are the same for both cases. What changes is the emphasis.
+
+| | Already certified or on the market | Under development |
+|---|---|---|
+| Main risk | Breaking a valid certificate while changing the process | Retrofitting evidence late, at high cost |
+| Brownfield use case | **Audit Preparation**, **Delta Certification**, **Regulatory Change** or **Add Feature** | **General**, or **Delta Certification** if you have a target certification date |
+| Existing documents | Treat approved documents as the baseline and import them without rewriting | Import what exists, then write the rest in P4SaMD directly |
+| First version | The released state, so every later change is a documented delta | The current development state, frozen when verification is complete |
+| Where new work starts | In P4SaMD, as a draft in a new version | In P4SaMD, from the first requirement |
+
+## What stays in your toolchain
+
+![How the existing toolchain connects to P4SaMD](./img/toolchain-map.svg)
+
+Nothing in the left column has to move. Developers keep their repositories, pipelines and boards. Some tools can also be retired when they only duplicate P4SaMD, such as a project used only to hold requirements; see [Replace or Keep a Tool](./replace-or-keep.mdx). P4SaMD takes the outputs and gives them a regulatory structure: lifecycle states, traceability, versions and an audit trail.
+
+## Stage 1: Assess where you stand
+
+Before moving anything, find out what you have. Open **Brownfield** in the left sidebar and start the [Import Wizard](../handbook/brownfield/import-wizard.mdx). You describe the use case and the target (framework, safety class, intended use, market), then upload the repositories, build files, design documents, test reports and risk files you already have.
+
+The evaluation runs in the background and produces:
+
+- a **compliance health score** and a **traceability coverage** figure;
+- a **gap analysis** with a severity and a normative reference for each gap;
+- a **remediation plan** grouped by Requirements, Design, Risk Management, Software Implementation, Verification and Configuration.
+
+You do not need a complete set of documents. A partial upload gives a partial answer, and that is still useful: it tells you which areas to start with. See the [Brownfield tutorial](../tutorials/brownfield-analysis.mdx) for a worked example.
+
+## Stage 2: Create the product and its project
+
+Create the project on the Products page, as described in [Products & Projects](../handbook/products.mdx). Record the intended use, the target market, the regulatory frameworks and the IEC 62304 safety class. Choose **AI-Powered** if the device contains AI or ML components.
+
+Invite the people who will work in it and give them the right [roles](../handbook/organizations.mdx). Quality and regulatory staff usually need edit rights from day one.
+
+## Stage 3: Bring in what already exists
+
+Load existing content once, and from then on edit it only in P4SaMD.
+
+| What you have | How to bring it in |
+|---|---|
+| Requirements in Jira, Word or a spreadsheet | [CSV import](../handbook/requirements.mdx#csv-import), or an AI assistant through the [MCP server](../mcp/overview.md) for large or messy sources |
+| A risk register | CSV import in [Risk Management](../handbook/risks.md#import-and-export) |
+| Architecture and design documents | Create [software items](../handbook/sbom.md) with their safety class and attach design files |
+| Third-party components | Created as SOUP items, or discovered by the SBOM scan in stage 4 |
+| Existing SBOM | Import the CycloneDX file on the software item |
+| Test cases and reports | Link them to requirements, and connect CI in stage 4 for the results |
+
+Keep the original identifier of every migrated item, for example a label such as `jira:PROJ-123`. It is the key you will use to reconcile the two systems later.
+
+:::tip Do not wait for perfect data
+Import first, review afterwards. Each CSV row is validated individually, and requirement quality is scored automatically, so weak or incomplete records are flagged rather than lost.
+:::
+
+## Stage 4: Connect the toolchain
+
+### Git and the SBOM
+
+Link each software item to its repository. P4SaMD clones it at a branch, tag or commit and generates the [SBOM](../handbook/sbom.md) server-side, so you do not add a scanner to your pipeline.
+
+### CI and test evidence
+
+Switch on [automatic test acquisition](../handbook/unit_test_acquisition.md) for each software item. P4SaMD pulls the JUnit report from your GitLab CI job or GitHub Actions artifact on a schedule, and attributes the run to the pipeline rather than to a person. Manual tests are recorded in P4SaMD directly.
+
+### Your work tracker or ALM
+
+If you plan work in Jira or a similar tracker, follow [P4SaMD and Jira](./jira.mdx): stories keep living in Jira and name the P4SaMD requirement they implement, and requirement content and status are owned by P4SaMD. If you already manage requirements, risks and tests in a full ALM such as Polarion or Codebeamer, follow [P4SaMD and ALMs](./alm-tools.mdx), which covers what each tool owns when both hold controlled records.
+
+### AI assistants
+
+If your team uses Claude, Cursor or a similar assistant, connect it through [MCP](../mcp/setup.md). It works with your own account and role, so it can draft requirements, check traceability and propose fixes without any extra permission model.
+
+## Stage 5: Close the gaps
+
+The remediation plan from stage 1 is your backlog for the compliance work. Review it, reassign and reorder tasks, then confirm it. Work the Critical items first.
+
+Typical tasks, and where they are done:
+
+| Gap | Where it is closed |
+|---|---|
+| Requirement without a test | Link or create a test case on the Verification page |
+| Hazard without a control measure | Add one to the risk, then link the test that verifies it |
+| Component not in the SOUP list | Run the SBOM scan and review the result |
+| Missing record of an activity | Generate it from the [Documentation Hub](../handbook/documentation_hub.md) once the underlying data exists |
+
+Gaps are closed in P4SaMD, so every change is recorded with its author, its time and its previous value.
+
+## Stage 6: Baseline and release
+
+When the content is in place and the evidence is collected, create the first [version](../handbook/version_management.mdx). A version is a snapshot of requirements, risks, software items and test evidence. Move it to **In Review**, then **Frozen**, then **Release**. A released version is read-only and is a permanent compliance record.
+
+From then on the loop is the same for every release:
+
+1. Create a new version from the released one.
+2. Change requirements and risks as drafts, and review them.
+3. Let CI feed test evidence and the SBOM refresh.
+4. Freeze, generate the documents, release.
+
+For a certified product, this is what turns every future change into a traceable delta against the certified state.
+
+<NextSteps items={[
+  { icon: '🔍', label: 'Start the Brownfield Import', to: '../../handbook/brownfield/overview' },
+  { icon: '🔁', label: 'Decide what to replace', to: '../replace-or-keep' },
+  { icon: '🔗', label: 'Connect Jira', to: '../jira' },
+  { icon: '🏛️', label: 'Work next to a full ALM', to: '../alm-tools' },
+  { icon: '🔌', label: 'Connect an AI assistant (MCP)', to: '../../mcp/setup' },
+]} />

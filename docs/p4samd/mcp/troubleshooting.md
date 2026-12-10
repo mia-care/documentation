@@ -13,7 +13,7 @@ Your client is redirecting to an address other than `http://localhost` or `http:
 
 ## The assistant reports no available tools, or `tools/list` returns an empty result
 
-Either sign-in did not complete, or the session has expired. Sessions last 8 hours. Reconnect the client and complete the sign-in flow again.
+Either sign-in did not complete, or the session could not be renewed. Access sessions last 1 hour and a client normally renews them by itself. A client that does not support refresh tokens, a renewal that was refused because your access to the organization changed, or a refresh token that was used twice all require a new sign-in. Reconnect the client and complete the sign-in flow again.
 
 ## A project is missing, or the assistant cannot see a project you expect
 

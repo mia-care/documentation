@@ -23,6 +23,8 @@ Once connected, an assistant can:
 - Review and update a product's risk scale, after previewing which risks the change would affect.
 - Export the full Traceability Matrix of a project to the Documentation Hub.
 - Deprecate a requirement, add a control measure to a risk, or link two work items together.
+- List the members of a project and assign requirements, risks and test cases to them.
+- Read and evaluate the vulnerability findings of your software items, run a check, and report a vulnerability found elsewhere.
 
 ## Permissions and audit
 
@@ -36,21 +38,20 @@ Read actions (listing or viewing data) are safe to run automatically. Review any
 
 ## Tool reference
 
-The tables below list the tools the P4SaMD MCP server exposes, grouped by area. If a tool is not listed here, the server does not provide it.
+The tables below list the tools the P4SaMD MCP server exposes, grouped by area. If a tool is not listed here, the server does not provide it. A tool that reads or saves one kind of item takes an ID to work on a single item, so there is one tool for each kind of item, not one for each action.
+
+**Assignees.** A requirement, a risk or a test case can only be assigned to an active member of the project. Use `list_project_members` to find the right person. Clearing an assignee is always accepted.
 
 ### Requirements and sections
 
 | Tool | Description |
 |---|---|
 | `list_projects` | List the projects you have access to in the current organization. |
-| `list_requirements` | Browse and filter a project's requirements by level, status or free-text search. The search also matches the External Key. |
-| `get_requirement` | Retrieve one requirement in full, including its description, acceptance criteria, External Key and links. |
-| `create_requirement` | Create a requirement, with title, description, level (Users, System or Software), type, priority, labels and an optional External Key. Requires the Tech Team role or higher. |
-| `update_requirement` | Change one or more fields of an existing requirement, including its External Key (send an empty value to clear it). Not permitted on a deprecated requirement or one belonging to a released version. |
+| `list_requirements` | Browse and filter a project's requirements by level, status, assignee or free-text search. The search also matches the External Key. Give a requirement ID to retrieve that one requirement in full, including its description, acceptance criteria, External Key and links. |
+| `save_requirement` | Create a requirement, or update one when you give its ID. Fields include title, description, level (Users, System or Software), type, priority, labels, assignee and an optional External Key (send an empty value to clear it). Requires the Tech Team role or higher. Not permitted on a deprecated requirement or one belonging to a released version. |
 | `deprecate_requirement` | Retire a requirement. An explanation is mandatory and is recorded in the audit trail. Only Approved or Verified requirements can be deprecated. |
 | `delete_requirement` | Permanently remove a **Draft** requirement or section that has no links and no child items. This is a hard delete and cannot be undone. |
-| `create_section` | Add a grouping heading to the requirements tree. |
-| `update_section` | Rename a section or move it elsewhere in the tree. |
+| `save_section` | Add a grouping heading to the requirements tree, or rename or move one when you give its ID. |
 | `delete_section` | Remove a section that has no items left inside it. |
 
 ### Traceability links
@@ -59,49 +60,38 @@ The tables below list the tools the P4SaMD MCP server exposes, grouped by area. 
 |---|---|
 | `get_traceability_matrix` | Show every link attached to one risk or requirement. Use it to find untested requirements or unmitigated risks. |
 | `export_traceability_matrix` | Produce the Traceability Matrix of the whole project as a CSV file and record it in the Documentation Hub download history. The assistant gives you a link to download it from the Hub. |
-| `create_requirement_link` | Create a typed traceability link between two work items, for example a user requirement that satisfies a software requirement, or a test that verifies a requirement. |
-| `delete_requirement_link` | Remove a traceability link by its ID. |
+| `create_requirement_link` | Create a typed traceability link between two work items, for example a user requirement that satisfies a software requirement, a test that verifies a requirement, or a vulnerability finding that causes a risk. |
+| `delete_traceability_link` | Remove a traceability link, either by its ID or by giving a risk and the requirement or test it is linked to. |
 | `list_requirement_links` | List the traceability links attached to a work item, with optional direction and type filters. |
-| `delete_risk_link` | Remove a link between a risk and a requirement or test. |
 
 ### Risk management
 
 | Tool | Description |
 |---|---|
-| `list_risks` | Browse the risk register, with filters for status, harm category, severity, probability and risk level. |
-| `get_risk` | Retrieve one risk in full, including its control measures and its ISO 14971 initial and residual risk levels. |
-| `get_risk_scale` | Read a product's risk scale: its severity and probability levels, the zone of every cell and any advisory warnings. Risks must use levels of this scale. |
-| `preview_risk_scale` | Preview a new risk scale without saving it, showing which risks would change level and which would get worse. Project Admin only. |
+| `list_risks` | Browse the risk register, with filters for status, harm category, severity, probability, risk level and assignee. Give a risk ID to retrieve that one risk in full, including its control measures and its ISO 14971 initial and residual risk levels. |
+| `get_risk_scale` | Read a product's risk scale: its severity and probability levels, the zone of every cell and any advisory warnings. Risks must use levels of this scale. Give it a proposed scale to preview it without saving, showing which risks would change level and which would get worse. |
 | `update_risk_scale` | Save a new risk scale after its preview. The assistant must send the scale exactly as previewed and the number of affected risks the preview returned, so a scale previewed against outdated data is never saved. A rationale is required when the product has risks. Project Admin only. |
-| `create_risk` | Create a risk, with hazard, harm, harm category, initial severity and initial probability, using the levels of the product's risk scale. The initial risk level is calculated automatically. |
-| `update_risk` | Update a risk's fields, including the residual severity and probability after mitigation. Editing a risk on a released version requires an explanation. |
-| `create_control_measure` | Add a mitigation to a risk, optionally linking it to the requirements, tests or software items that implement it. |
-| `update_control_measure` | Change or re-link an existing control measure. |
+| `save_risk` | Create a risk, or update one when you give its ID. A risk has a hazard, harm, harm category, initial severity and initial probability, using the levels of the product's risk scale, and an optional assignee. The initial risk level is calculated automatically. An update can set the residual severity and probability after mitigation. Editing a risk on a released version requires an explanation. |
+| `save_control_measure` | Add a mitigation to a risk, optionally linking it to the requirements, tests or software items that implement it, or change and re-link an existing one when you give its ID. |
 
 ### Software items
 
 | Tool | Description |
 |---|---|
-| `list_software_items` | Browse your software architecture as a tree or a flat list, covering systems, components, units and third-party (SOUP) dependencies. |
+| `list_software_items` | Browse your software architecture as a tree or a flat list, covering systems, components, units and third-party (SOUP) dependencies. Give a software item ID to retrieve that one item in full, including its safety classification and its linked requirements, risks and tests. |
 | `list_software_item_tags` | List every tag in use on the project's software items, with how many items carry each. |
-| `get_software_item` | Retrieve one software item in full, including its safety classification and its linked requirements, risks and tests. |
-| `create_software_item` | Add an architecture component, unit or SOUP dependency. |
-| `update_software_item` | Change a software item's name, type, safety class or other fields. Editing an item on a released version requires an explanation. |
+| `save_software_item` | Add an architecture component, unit or SOUP dependency, or change one when you give its ID: name, type, safety class or other fields. Editing an item on a released version requires an explanation. |
 
 ### Design files
 
 | Tool | Description |
 |---|---|
-| `list_design_files` | List the design files attached to a software item. |
-| `get_design_file_content` | Read the content of a text-based design file. |
-| `create_design_file` | Attach a text-based design file to a software item. |
-| `update_design_file_content` | Replace a design file's content. The previous content is kept as a version in its history. |
+| `list_design_files` | List the design files attached to a software item. Give a file ID to read the content of a text-based design file. |
+| `save_design_file` | Attach a text-based design file to a software item, or replace the content of an existing one when you give its ID. The previous content is kept as a version in its history. |
 | `delete_design_file` | Delete a design file and its version history. |
-| `list_design_file_versions` | List the saved historical versions of a design file. |
-| `get_design_file_version_content` | Read the content of a specific historical version. |
+| `list_design_file_versions` | List the saved historical versions of a design file. Give a version ID to read the content of that version. |
 | `restore_design_file_version` | Restore a design file to a previous version. |
-| `create_version_tag` | Tag a specific version of a design file, for example as reviewed. |
-| `delete_version_tag` | Remove a tag from a design file version. |
+| `set_version_tag` | Tag a specific version of a design file, for example as reviewed, or remove its tag. |
 | `get_design_file_history` | Retrieve the audit trail of every change to a software item's design files. |
 
 :::note Text files only
@@ -127,7 +117,7 @@ Only text-based design files (`.md`, `.txt`, `.json`, `.xml`, `.drawio`) can be 
 
 | Tool | Description |
 |---|---|
-| `list_test_candidate_users` | List the project members who can approve a manual test or execute it. |
+| `list_project_members` | List the active members of the project, with their role. Use it to find who can be assigned a requirement, a risk or a test case. Set `for` to `approver` or `executor` to list only the members who can approve a manual test or execute it. |
 | `set_test_case_status` | Move a manual test through its lifecycle: submit for approval, approve, reject or deprecate. Only the named approver can decide. |
 | `create_test_executions` | Assign executions of approved manual tests to testers, one per interface, or rerun a completed execution. |
 | `list_test_executions` | List manual test executions with their progress, results and due dates. |
@@ -149,6 +139,19 @@ Only text-based design files (`.md`, `.txt`, `.json`, `.xml`, `.drawio`) can be 
 | `set_test_acquisition_webhook` | Enable, rotate or disable the delivery secret that lets a pipeline push its results. |
 | `trigger_test_acquisition_source` | Fetch the latest test report of a source now. It never starts a CI run. |
 | `list_test_runs` | List the acquisition attempts of the project, newest first, to check that a delivery arrived. |
+
+### Vulnerabilities
+
+| Tool | Description |
+|---|---|
+| `list_vulnerabilities` | List the vulnerability findings of a project's software items, with filters for status, severity and software item. Give a finding ID to read its detail, including the advisory text, the linked risks and the SOUP item. The list leaves out the long advisory text. |
+| `get_vulnerability_check` | Read a software item's vulnerability check for one branch or tag, with a page of its findings. |
+| `set_vulnerability_check` | Turn a software item's automatic vulnerability check on or off. |
+| `run_vulnerability_check` | Check a software item for known vulnerabilities now. A branch or tag that has no SBOM yet gets one first. |
+| `evaluate_vulnerability` | Evaluate a finding: set its decision with a rationale, as in the [Evaluate dialog](../handbook/vulnerability_detection.md#evaluating-a-finding). |
+| `save_manual_vulnerability` | Report a vulnerability by hand on a software item, or edit a reported one when you give its ID. |
+
+Linking a finding to a risk uses `create_requirement_link`. These tools need the same System Design permissions as the web application, and vulnerability checks must be enabled for your environment, see [Vulnerability Detection](../handbook/vulnerability_detection.md).
 
 ### Document templates
 
