@@ -336,9 +336,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/eslint-parser@npm:^8.1.2":
-  version: 8.1.2
-  resolution: "@babel/eslint-parser@npm:8.1.2"
+"@babel/eslint-parser@npm:^8.1.5":
+  version: 8.1.5
+  resolution: "@babel/eslint-parser@npm:8.1.5"
   dependencies:
     eslint-scope: ^9.1.0
     eslint-visitor-keys: ^5.0.0
@@ -346,7 +346,7 @@ __metadata:
   peerDependencies:
     "@babel/core": ^8.0.0
     eslint: ^9.0.0 || ^10.0.0
-  checksum: 944a07871ab5d4c06cbcc1fe0554b82059a45bd179cf63de8a0163f5dd4a109e4dc3e652e643501b0a047736040d88993cb7aa37b9cd26bf7c6d158d695cc9c0
+  checksum: d812b80cd8212e192aa8cdf3ee4db0370a26880a3a8e49650792fff44a84f94d838bbfeaca3a238b6f40bb258471539ac4b283e8b54bce27382adcd7278d18f7
   languageName: node
   linkType: hard
 
@@ -3787,14 +3787,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint/config-array@npm:^0.23.6":
-  version: 0.23.6
-  resolution: "@eslint/config-array@npm:0.23.6"
+"@eslint/config-array@npm:^0.23.7":
+  version: 0.23.7
+  resolution: "@eslint/config-array@npm:0.23.7"
   dependencies:
     "@eslint/object-schema": ^3.0.5
     debug: ^4.3.1
     minimatch: ^11.0.5
-  checksum: 5b991767affff57929a34207d0787e5a23eb74e268efafce04464c3d760b3125d207b90bc1304ae32cf104a5f9c8a2c3611c6c186e87a68dbb8293a12a3740c0
+  checksum: 2bdd3924c919879c60a035e434b608802bc01b3a4e258485414316599780a29482d534a922e52b8c59ca24f5dda654addde168fa66a0a27eec261175adf2e6ab
   languageName: node
   linkType: hard
 
@@ -9169,13 +9169,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint@npm:^10.15.0":
-  version: 10.15.0
-  resolution: "eslint@npm:10.15.0"
+"eslint@npm:^10.16.0":
+  version: 10.16.0
+  resolution: "eslint@npm:10.16.0"
   dependencies:
     "@eslint-community/eslint-utils": ^4.8.0
     "@eslint-community/regexpp": ^4.12.2
-    "@eslint/config-array": ^0.23.6
+    "@eslint/config-array": ^0.23.7
     "@eslint/config-helpers": ^0.7.0
     "@eslint/core": ^1.2.1
     "@eslint/plugin-kit": ^0.7.3
@@ -9210,7 +9210,7 @@ __metadata:
       optional: true
   bin:
     eslint: bin/eslint.js
-  checksum: 3238a6aceab653bc172e2c0de65c0308a9e4a9cf31546a5e3c284fdb60a1a7c2cab728c81ac836599a1c1ff0ad61f4e0401056145959b050e0fcbc5465d03810
+  checksum: f6b6c99195633815e64ff713049bc76ee87ff8f7c7f0d344d239fd6d2242e82cc49718e16e74b86d9bfb27d6140aa623990f49de044132ef5d2a597e4e108488
   languageName: node
   linkType: hard
 
@@ -12260,9 +12260,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mermaid@npm:^12.3.0":
-  version: 12.3.0
-  resolution: "mermaid@npm:12.3.0"
+"mermaid@npm:^12.4.1":
+  version: 12.4.1
+  resolution: "mermaid@npm:12.4.1"
   dependencies:
     "@braintree/sanitize-url": ^7.1.2
     "@iconify/utils": ^3.0.2
@@ -12286,7 +12286,7 @@ __metadata:
     roughjs: ^4.6.6
     stylis: ^4.3.6
     ts-dedent: ^2.2.0
-  checksum: 3a64e903b52b753ab79f228e467521bab8a402d397cbd4e623a6d47373a7b04168a31446f4ab54421f74daa279f6da1f0150d16b4cc6da8e424ec48ddbd1cb13
+  checksum: d2786b72693c5844546ff3522f9332ccd9d95113c629217bb0b0fa5fea612ec3d6488e3bcc288ee5c6189f2e3a5ec5defb079b08dd2b3bf178fc0537d479d001
   languageName: node
   linkType: hard
 
@@ -13437,7 +13437,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "p4samd-handbook@workspace:."
   dependencies:
-    "@babel/eslint-parser": ^8.1.2
+    "@babel/eslint-parser": ^8.1.5
     "@docusaurus/core": 3.10.2
     "@docusaurus/plugin-client-redirects": 3.10.2
     "@docusaurus/preset-classic": 3.10.2
@@ -13446,7 +13446,7 @@ __metadata:
     "@swc/core": ^1.16.22
     clsx: ^2.1.1
     cspell: ^10.7.0
-    eslint: ^10.15.0
+    eslint: ^10.16.0
     eslint-plugin-react: 7.37.5
     front-matter: ^4.0.2
     git-list-updated: ^1.2.1
@@ -13454,7 +13454,7 @@ __metadata:
     globals: ^17.14.0
     klaw: ^4.1.0
     medium-zoom: ^1.1.2
-    mermaid: ^12.3.0
+    mermaid: ^12.4.1
     prism-react-renderer: ^2.3.0
     prop-types: ^15.8.1
     react: ^19.3.1
