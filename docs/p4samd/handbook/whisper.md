@@ -43,6 +43,10 @@ Handle each finding from its card:
 
 After you dismiss or resolve a finding, an **undo** prompt lets you reopen it. By default the list hides handled findings and the badge counts only **open** findings. Use the **Show dismissed/resolved** toggle to see the full history.
 
+Whisper evaluates your product against the **regulatory frameworks selected on the product**, one framework at a time, and combines the results. A product that selected only IEC 62304 only sees suggestions for IEC 62304. A directive that two frameworks both report is shown once. When you change the regulatory frameworks of a product, the analysis of the active version runs again by itself. If no framework is selected, or none of the selected ones has directives, Whisper has nothing to evaluate and **Analyze now** tells you so. If any framework cannot be evaluated, the existing findings are left as they are, so a partial result never replaces them.
+
+All directives of a framework are evaluated. Earlier, only the first twenty directives of the larger frameworks (IEC 62304, IVDR, MDR and the AI Act) were covered, and the others were reported as out of scope. See the [v3.11.0 release notes](../release-notes/v3.0.mdx).
+
 Findings automatically reconcile when your requirements change: unchanged findings are preserved, findings whose underlying item changed are reopened, and findings that no longer apply are superseded.
 
 ## Chat
@@ -51,6 +55,7 @@ Switch to **Chat** to ask Whisper questions in natural language. Answers stream 
 
 - **Conversations**: a sidebar lists your past conversations; start a fresh one with **New chat**. Conversations are private to you within your organization.
 - **Composer**: type your question in the **Ask Whisper…** box and send it.
+- **Your role**: Whisper knows your role in the project, or in the organization outside a project, and the project's name, so its answers and the actions it proposes match what you are allowed to do.
 - **References**: answers can cite the **normative references** they are based on, and every assistant message is marked as **AI-generated**.
 
 ### Confirmable actions

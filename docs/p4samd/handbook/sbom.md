@@ -6,7 +6,7 @@ sidebar_label: SBOM
 
 # Software Bill Of Materials (SBOM)
 
-When developing Software as a Medical Device (SaMD), the Software Bill of Materials (SBOM) is an inventory of the software components, libraries, and dependencies that make up a software item. It covers versioning, licensing, and known vulnerabilities.
+When developing Software as a Medical Device (SaMD), the Software Bill of Materials (SBOM) is an inventory of the software components, libraries, and dependencies that make up a software item. It covers versioning, licensing, and known vulnerabilities. P4SaMD checks the components of every SBOM against public advisories, see [Vulnerability Detection](./vulnerability_detection.md).
 
 Medical device software must meet strict regulatory standards, such as those set by the FDA, EU MDR, ISO 13485, and IEC 62304. An SBOM accounts for every component, which supports traceability and reduces the risk of security vulnerabilities arising from third-party software.
 
@@ -37,6 +37,8 @@ A scan can finish successfully and still not see your dependencies. When that ha
 
 If the repository cannot be changed, [upload an SBOM](#importing-an-sbom) generated outside P4SaMD instead.
 
+- **Gradle dependencies read from build files**: when a Gradle project has no lockfile but its direct dependencies could be read from its build files, the warning says so. See [Components declared in Gradle build files](#components-declared-in-gradle-build-files).
+
 The scan itself still counts as completed, and a scheduled scan is not reported as failed.
 
 ## Browsing an SBOM
@@ -51,6 +53,22 @@ Once a scan completes, the SBOM tab shows the **status** (not generated / genera
 For each component you can review its identity (name, version, and **manufacturer**) and set a per-version **status** and **notes**, for example to record that a flagged component has been reviewed and accepted. The status is scoped to the P4SaMD version you're working in, so the same component is tracked independently across releases of your product.
 
 A component whose version does not identify an exact release (for example, a version range instead of a pinned version) is marked with an **unpinned version** badge. Two filters let you isolate unpinned components in the component table, so you can find and pin them down before a release.
+
+### Components declared in Gradle build files
+
+Many Gradle projects, Android apps for example, do not use dependency locking. For these, P4SaMD reads the direct dependencies that the build files declare, without running Gradle, and lists them in the SBOM. These components are marked as **Declared**:
+
+- a **Declared** icon with a tooltip beside the version, in the component table of a software item and in the project-wide view;
+- a **Source** field in the expanded row;
+- the full badge in the Compare drawer.
+
+A **N declared** chip next to the pinning chips filters the table to these components. It is hidden when there are none.
+
+A declared component is less complete than one from a lockfile: its version is the one written in the build file, its transitive dependencies are not listed, and nothing that the build computes in code is seen. A banner above the table names the Gradle projects concerned and the number of dependencies read, and adds what could not be read, for example dependencies without a version or build files that were too large. Commit the lockfiles, or [import an SBOM](#importing-an-sbom) generated outside P4SaMD, to get a complete list.
+
+A version written as a range that ends with a plus sign, such as `1.+`, and the Gradle keywords `latest.release` and `latest.integration` are treated as unpinned.
+
+Vulnerability detection uses these components too, matched on the declared versions.
 
 ## Reconciliation
 

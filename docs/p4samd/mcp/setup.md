@@ -21,7 +21,7 @@ Authentication uses OAuth 2.1 with PKCE. Clients that support remote MCP servers
 
 The server publishes standard OAuth discovery metadata at `/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource`, and supports dynamic client registration. Most clients therefore need nothing beyond the server URL.
 
-Sessions for AI clients last 8 hours, after which you need to sign in again.
+An access session for an AI client lasts 1 hour. Clients renew it by themselves with a refresh token, so you are not asked to sign in again every hour. Each renewal replaces the refresh token. If you are no longer a member of the organization, or the organization is no longer active, the renewal is refused and you need to sign in again. A client that does not support refresh tokens asks you to sign in again every hour.
 
 :::caution Local clients only
 The sign-in flow currently accepts a redirect back only to `http://localhost` or `http://127.0.0.1`. Clients that run on your own machine, such as Claude Code, Cursor and VS Code, work with this. Cloud-hosted connectors, such as a Claude.ai or ChatGPT custom connector, redirect back to their own hosted domain and may not be able to complete sign-in. Check the current status with your P4SaMD administrator before configuring one.

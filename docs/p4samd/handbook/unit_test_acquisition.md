@@ -61,6 +61,16 @@ A source is automatically disabled after too many consecutive failed attempts, s
 
 A report pulled in automatically shows **"Acquired automatically on \{date\}"** on its run detail page, instead of the usual **"Uploaded on \{date\} by \{name\}"**, because there is no person to attribute it to.
 
+The report also shows where it came from, in its hover card, in the run header and in its row of the list:
+
+- the **branch** of your CI system that the run was taken from, which is the real branch name even when the source is set to follow the default branch;
+- the **job or artifact** that the report was read from;
+- the person your CI system names as having run it. It is shown as plain text in quotation marks, followed by **(as reported by the source, unverified)**, and on hover as **Run By (as reported by the source, not verified)**. It is the claim of your CI system, so it has no avatar, no link and no member styling. When P4SaMD starts the run itself, it is the name of the member who started it.
+
+A field the source does not provide is left out, and a report you upload yourself shows none of them.
+
+Each test case also shows the **key** that your test framework gave it, as **Source key**, beside its P4SaMD key in the test list, in the test case header, in the test case rows of a run approval and in the report row preview. The source key is for reading and searching your results back to your own tests. It does not take part in matching test cases between runs.
+
 ## Reviewing what changed since the last run
 
 When a run is ingested for a software item that already has a previous run in the same workspace version, its detail page compares the two and flags what changed:

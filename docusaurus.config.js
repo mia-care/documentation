@@ -165,6 +165,11 @@ const config = {
               path: "",
               banner: "none"
             },
+            "3.11.x": {
+              label: "3.11.x",
+              path: "3.11.x",
+              banner: "none"
+            },
             "3.10.x": {
               label: "3.10.x",
               path: "3.10.x",

@@ -33,6 +33,10 @@ Not every member can download. If you don't have permission to export a section'
 - **Viewer role**: download controls are disabled everywhere in the Hub, with a tooltip explaining that downloading isn't available for Viewers.
 - **No read access to a section**: if your role doesn't carry read access to a particular SDLC section, that section's downloads stay disabled for you specifically, with a tooltip explaining why.
 
+### Vulnerability Report
+
+The **Software Development** card includes the **Vulnerability Report**: the vulnerability findings of the active software items in the version, with the evaluation you recorded for each. It downloads as a CSV report or as a CycloneDX 1.5 VEX document in JSON, the same two files as the **Export** menu of the Security page. Filters do not apply, so the file is always complete. Every download is recorded in Download History. See [Vulnerability Detection](./vulnerability_detection.md#exporting-findings).
+
 ### Traceability Matrix
 
 The **Traceability** card includes the **Traceability Matrix**, downloadable as a CSV file. Each row follows one chain from a user requirement, through any intermediate requirements, to a system requirement, and lists the risks, test cases and software items linked to each requirement in the chain. Links made from either side are included. Related-to links, cause links and control measures are not part of the matrix.

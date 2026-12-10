@@ -39,3 +39,9 @@ Only members with the **Admin** role in the project can revoke an approval, and 
 ## Deprecating
 
 **Deprecate** retires an item. A reason of at least 10 characters is required, and a deprecated item cannot be moved back to another status.
+
+## Vulnerabilities
+
+Each software item has a **Vulnerabilities** tab with the known vulnerabilities of its components, a switch for its automatic check and a **Run check** button. The software item table shows a vulnerability count for each item. See [Vulnerability Detection](./vulnerability_detection.md).
+
+The list of vulnerabilities that used to be kept by hand on a SOUP item is replaced by this tab. Existing entries were migrated automatically as manual findings.
