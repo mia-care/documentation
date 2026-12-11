@@ -1,0 +1,89 @@
+---
+id: v3.5.1
+title: P4SaMD v3.5.1
+sidebar_label: v3.5.1
+toc_max_heading_level: 3
+---
+
+import { FeatureBox, FeatureGrid } from '@site/src/components/FeatureBox';
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Patch release**, 9 September 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+A patch release that completes the Verification safety alert feature 3.5.0 introduced: alerts are now raised automatically, instead of only being acknowledgeable. It also adds traceability coverage to each unit test report, lifts a limit that hid older test runs, and extends content-based file checking to project imports.
+
+<FeatureGrid>
+
+<FeatureBox icon="🚨" title="Automatic Safety Alerts">
+
+Verification now raises a safety alert on its own when a failed test result or a coverage gap affects a safety-relevant part of your system. Alerts are advisory and never block a report, its review, or its approval.
+
+</FeatureBox>
+
+<FeatureBox icon="📊" title="Coverage On Every Report">
+
+Each unit test report now shows how much of its own test population carries verification traceability, next to the gaps it already listed.
+
+</FeatureBox>
+
+</FeatureGrid>
+
+:::info Safety alerts start appearing after this upgrade
+The safety alert list on a unit test report was always empty until now, because nothing raised alerts. After you upgrade, reports meeting the conditions below will show a safety alert banner. Alerts are advisory, they block nothing, and the upgrade changes no existing report data.
+:::
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Verification",
+    newFeatures: [
+      "An alert is now raised automatically for a test case and the software item it verifies when the test case has a Failed or Error result, or when the run's line or branch coverage is below the threshold for the software item's safety class (100% for Class C, 80% for Class B, 60% for Class A). Only Class C items or items linked to a risk control measure are considered; an item not marked as medical device software never raises one. Alerts are re-evaluated automatically and clear once the condition no longer holds; acknowledging one still requires a written justification recorded in the audit log.",
+      "Each unit test report now shows how many of its active test cases carry a verification traceability link, out of how many, as a percentage, alongside the gap list it already showed. This per-report figure counts only verification links for every report regardless of approval status, and can legitimately differ from the traceability coverage figure on the Verification dashboard, which counts any link (including to a risk or control measure) across approved reports only.",
+    ],
+    improvements: [
+      "The unit test run list is no longer capped: it is now paginated, so a workspace with a long history can reach its older runs. Run rows also show the current name and status of the workspace version they belong to.",
+    ],
+    bugFixes: [
+      "A test case linked with any traceability relationship now counts as traced in a run's traceability gaps, where previously only one relationship counted. Links to risks and control measures still do not count as verification, so a test case linked only to risks stays in the safety-relevant tier.",
+    ],
+  },
+  {
+    name: "Brownfield Import",
+    improvements: [
+      "Files attached in the import wizard are now validated by their actual content, not only by their extension and declared type: a file whose contents do not match the format its extension claims is refused, as is one carrying executable content. This extends to project imports the check 3.5.0 applied to System Design files. The wizard also checks a file when you pick it rather than on submission, so a refusal is reported straight away.",
+    ],
+  },
+  {
+    name: "Organization & Members",
+    improvements: [
+      "The organization switcher is now available while the sidebar is collapsed.",
+    ],
+  },
+  {
+    name: "Risk Management",
+    bugFixes: [
+      "Editing a control measure no longer resets the relationship type on its linked items. Links are also read in both directions, so one created from the other end is no longer invisible to the control measure it belongs to.",
+    ],
+  },
+]} />
+
+## For developers
+
+- The safety alert payload on a run summary has changed. It previously carried a severity and a message, and was always empty. It now identifies the triggering test case and software item, that item's safety class and risk control measure link, why and when the alert was raised, and its acknowledgement state. Any integration reading the old severity or message fields needs updating.
+- A unit test report now carries its own traceability coverage counts and percentage, distinct from the project-level figure.
+- A new endpoint validates an import file against the same rules the real upload applies, without a session and without storing anything. The type catalogs also report which extensions are refused outright.
+
+## Upgrade notes
+
+- **Deploy backend and frontend together.** The safety alert payload is a shared contract between them. An older frontend against this release shows safety alert banners with no message and no severity, which means a safety warning that cannot be read.
+- **Some import file uploads that previously succeeded may now be refused**, because files are checked against their actual content. This may affect an import routine that relied on a file whose extension did not match its contents.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.10.1 |
+| Backend | 0.10.1 |
+| SBOM Creator | 0.1.2 |
+| Policy Engine | 0.10.1 |

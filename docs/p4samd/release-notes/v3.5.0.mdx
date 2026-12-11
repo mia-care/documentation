@@ -1,0 +1,102 @@
+---
+id: v3.5.0
+title: P4SaMD v3.5.0
+sidebar_label: v3.5.0
+toc_max_heading_level: 3
+---
+
+import { FeatureBox, FeatureGrid } from '@site/src/components/FeatureBox';
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Minor release**, 26 August 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+Version 3.5 realigns the risk matrix with ISO 14971:2019 terminology and closes the confirmed findings from a recent third-party penetration test. It also loosens System Design item typing, adds safety-alert acknowledgement to Verification, and fixes the most-reported cause of a stuck requirement quality score. **This release requires regulatory/QA review before promotion in regulated environments**, because it reclassifies existing risk records.
+
+<FeatureGrid>
+
+<FeatureBox icon="⚠️" title="Risk Matrix Realignment">
+
+The risk level matrix now follows the ISO 14971:2019 "Option A" 5×5 matrix. Existing risks are recomputed automatically, and some severity/probability combinations that were previously **Unacceptable** are now **Tolerable**. This is a genuine reclassification, not a relabelling.
+
+</FeatureBox>
+
+<FeatureBox icon="🔒" title="Security Hardening">
+
+Fixes for two confirmed findings from a penetration test targeting design-file rendering and upload: a stored script-execution issue in rendered design content, and insufficient validation of uploaded file content against its declared type.
+
+</FeatureBox>
+
+</FeatureGrid>
+
+:::caution Existing risk records are reclassified: review before promoting
+This release renames the risk zone previously labelled **ALARP** to **Tolerable**, and replaces the risk matrix's severity/probability boundaries with the ISO 14971 "Option A" matrix. Every existing risk in your Risk Management File is automatically recomputed against the new matrix when you upgrade. Some risks that were previously classified **Unacceptable** are now classified **Tolerable**, including Severity 5/Probability 1, Severity 4/Probability 2, and Severity 3/Probability 3 combinations. This can change risk-control obligations for records that already exist, so have your regulatory/QA function review the change before promoting this release. Every reclassified risk gets its own history entry and audit log entry.
+:::
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Risk Management",
+    improvements: [
+      "Per ISO 14971:2019 terminology, the risk zone formerly labelled ALARP is now called Tolerable everywhere in the platform: the risk level shown on a risk, risk list filters and summary cards, CSV import/export, and error messages. ALARP is no longer a valid value anywhere. You can still customize how the three zone names are displayed for your project from the Project Customization settings; the underlying computation always uses the canonical Acceptable / Tolerable / Unacceptable zones.",
+      "The risk level (initial and residual) is now computed from the ISO 14971:2019 \"Option A\" 5×5 severity/probability matrix, applied consistently everywhere a risk level is shown or computed.",
+      "Every existing risk's initial and residual risk level was recomputed once, automatically, during the upgrade. This is a one-time, one-way update: there is no option to view risks under the previous matrix afterward.",
+    ],
+  },
+  {
+    name: "System Design",
+    newFeatures: [
+      "A System Design item's type (System, Software Item, Software Unit, or SOUP) can now be changed after creation. The change is checked against the item's parent and existing children, and is rejected if it would leave the hierarchy in an invalid state.",
+    ],
+    bugFixes: [
+      "Stored script execution in rendered design content is closed: design-file content, previews, and diffs are now rendered through a single hardened Markdown renderer across the whole application, and the platform's content-security policy no longer allows inline or eval-based script execution.",
+      "Uploaded design files are now validated against their actual byte content, not just their file extension or the browser-reported file type. A renamed executable, for example, is rejected instead of accepted as a text or markdown file. Downloaded design files also carry an additional protective header, and filenames with accented or non-ASCII characters now download with the correct name.",
+    ],
+  },
+  {
+    name: "Verification",
+    newFeatures: [
+      "Verification can now raise a safety alert against a unit test report. A safety alert must be explicitly acknowledged, with a written justification, before it is cleared, and every acknowledgement is recorded in the audit log. Raising alerts automatically from evaluation results follows in the next release; this release adds acknowledgement only.",
+    ],
+    improvements: [
+      "Unit test reports now always show the current name and status of their workspace version, even for older reports, instead of the name captured when the report was uploaded.",
+      "A test run's test cases can now be linked to multiple target types (for example, several software items and requirements) in a single submission, with a summary panel showing what was linked.",
+      "Traceability links between test cases that sit at different test levels are no longer allowed, to keep the traceability matrix consistent.",
+    ],
+  },
+  {
+    name: "Organization & Members",
+    improvements: [
+      "Your organization's user and project limits are now resolved the same way everywhere they're enforced or displayed. The invitation flow, project creation, the seats counter, and the Information tab always agree, resolving any per-organization override first, then your subscription tier, then the free-tier default.",
+    ],
+  },
+  {
+    name: "Requirements",
+    bugFixes: [
+      "Editing a requirement no longer wipes its quality score unless the change touches requirement content (description or acceptance criteria). A status change, reassignment, re-parenting, or reordering no longer clears an existing score or triggers an unnecessary re-evaluation.",
+      "Every quality-score evaluation the platform accepts now reaches a final state, so a report no longer gets stuck showing \"Evaluating…\" indefinitely. If the AI evaluator can't complete it, you see a failure you can retry.",
+      "The requirements list keeps a stable order across unrelated updates, and always reflects the sort order actually applied.",
+      "Re-selecting a value that was already set on a requirement (for example, in a dropdown) no longer records a spurious edit in its history.",
+      "The unsaved-changes warning on a requirement's detail page now only applies to the Description and Acceptance Criteria fields; other fields save automatically as you edit them.",
+    ],
+  },
+]} />
+
+## For developers
+
+- The MCP tool catalog grows from 36 to 40 tools, adding SBOM download and unit test case management (`download_sbom`, `list_test_cases`, `get_test_case`, `create_test_case`).
+- The risk-level query parameter and MCP schemas now validate against `Acceptable`, `Tolerable`, and `Unacceptable` only, returning `400 invalid_query_parameter` with the allowed values for anything else.
+
+## Upgrade notes
+
+- **Deploy backend and frontend together.** The `ALARP` → `Tolerable` rename is a shared contract between them; running mismatched versions can show blank or unmatched risk-zone labels.
+- **Back up your database before upgrading.** The risk matrix realignment rewrites existing risk records in place, and this step cannot be reversed. For a large Risk Management File, expect the upgrade to take longer than usual: it writes a history and audit entry for every reclassified risk.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.10.0 |
+| Backend | 0.10.0 |
+| SBOM Creator | 0.1.1 |
+| Policy Engine | 0.10.1 |
