@@ -212,9 +212,107 @@
       "type": "category",
       "items": [
         {
-          "id": "p4samd/release-notes/v3.0",
           "label": "Current (v3.x)",
-          "type": "doc"
+          "type": "category",
+          "collapsed": true,
+          "link": {
+            "type": "doc",
+            "id": "p4samd/release-notes/v3.0"
+          },
+          "items": [
+            {
+              "id": "p4samd/release-notes/v3.11.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.10.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.9.1",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.9.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.8.1",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.8.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.7.6",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.7.5",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.7.2-to-v3.7.4",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.7.1",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.7.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.6.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.5.2",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.5.1",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.5.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.4.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.3.1",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.3.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.2.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.1.1",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.1.0",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.0.x-patches",
+              "type": "doc"
+            },
+            {
+              "id": "p4samd/release-notes/v3.0.0",
+              "type": "doc"
+            }
+          ]
         },
         {
           "id": "p4samd/release-notes/roadmap",

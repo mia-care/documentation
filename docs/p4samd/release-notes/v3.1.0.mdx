@@ -1,0 +1,69 @@
+---
+id: v3.1.0
+title: P4SaMD v3.1.0
+sidebar_label: v3.1.0
+toc_max_heading_level: 3
+---
+
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Minor release**, 11 June 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+Version 3.1 deepens the native SDLC artifact management introduced in v3.0, with a focus on the **System Design** workspace, formal lifecycle controls, and team administration.
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "System Design",
+    newFeatures: [
+      "Software items now carry a formal IEC 62304-aligned lifecycle status: Draft → Approved → Verified, plus a terminal Deprecated state. You move items through the lifecycle from the software item detail view: Approve an item once its design is ready (requires the Admin role), Verify an approved item once it has supporting evidence, Revert to Draft to reopen an Approved or Verified item for further work, or Deprecate an item that is no longer in use (one-way, requires a written rationale of at least 10 characters, and only available for items belonging to a released version).",
+      "Items that belong to a released version are protected: they cannot be deleted, and editing them requires an edit rationale that is recorded in the item's history.",
+      "Software items now open in a detail page with three tabs: Details (view and inline-edit all fields, including the parent/child hierarchy and a system-metadata block), Traceability (linked risks, tests, software items, and change requests, plus a risk-coverage indicator and a link to the traceability matrix), and History (a chronological audit trail of every create, edit, status transition, and deletion, showing the human-readable name of the person who made each change).",
+    ],
+    improvements: [
+      "Software item lists are now sortable and show a stats bar.",
+      "Larger design files can be uploaded to software items without hitting a size limit.",
+    ],
+    bugFixes: [
+      "Corrected sort ordering on the Software Item list.",
+    ],
+  },
+  {
+    name: "Requirements",
+    newFeatures: [
+      "Requirements now open in a detail page with three tabs: Details (view and inline-edit all fields, including the parent/child hierarchy and a system-metadata block), Traceability (linked risks, tests, software items, and change requests, plus a risk-coverage indicator and a link to the traceability matrix), and History (a chronological audit trail of every create, edit, status transition, and deletion, showing the human-readable name of the person who made each change).",
+    ],
+    improvements: [
+      "Requirement lists are now sortable, show a stats bar, and can be sorted by their display ID.",
+      "Label entry now offers autocomplete suggestions instead of a separate single-label filter.",
+    ],
+  },
+  {
+    name: "Organization & Members",
+    newFeatures: [
+      "Each project gets a Members page (shown as Product Members inside a project, Tenant Members at the organization level) for managing who has access and at what role. The page includes a member table with search and role filtering, a stats panel, and an Add Member dialog with an expandable per-role capability breakdown. Removing a member is guarded so you cannot remove the last Admin.",
+    ],
+    bugFixes: [
+      "Switching organization now cancels in-flight requests and clears tenant-scoped cached data, so screens no longer briefly show data from the previously selected organization.",
+    ],
+  },
+  {
+    name: "Risk Management",
+    bugFixes: [
+      "Corrected sort ordering on the Risk list.",
+    ],
+  },
+]} />
+
+## For developers: extended MCP coverage
+
+The bundled MCP server gained broad new read/write coverage (requirement lifecycle transitions, full risk register management, traceability links, software item browsing, version management, and design-file access), so external AI assistants and coding agents can operate on project data without REST access.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.6.0 |
+| Backend | 0.6.0 |
+| Policy Engine | 0.8.0 |

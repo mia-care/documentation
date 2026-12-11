@@ -1,0 +1,38 @@
+---
+id: v3.7.6
+title: P4SaMD v3.7.6
+sidebar_label: v3.7.6
+toc_max_heading_level: 3
+---
+
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Patch release**, 3 November 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+A patch release that keeps the compliance checks used by Brownfield gap analysis exactly in line with the set shipped with each release. No new features and no changes to the user interface.
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Brownfield Import",
+    bugFixes: [
+      "Some compliance checks could stay on an older version after an upgrade, so a gap analysis did not always use the wording shipped with the release. This could affect the checks rewritten in v3.7.5. The full set of checks is now refreshed from the shipped set every time the service starts, and checks that are no longer shipped are removed.",
+    ],
+  },
+]} />
+
+## Upgrade notes
+
+- This release only changes the policy engine. The backend and frontend stay at the versions shipped with v3.7.5.
+- Existing gap-analysis findings stay attached to their compliance checks.
+- If you run a gap analysis again against a framework rewritten in v3.7.5, you may see different findings than in a run made on v3.7.5.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.12.1 |
+| Backend | 0.12.2 |
+| SBOM Creator | 0.1.4 |
+| Policy Engine | 0.12.2 |

@@ -1,0 +1,58 @@
+---
+id: v3.0.x-patches
+title: P4SaMD v3.0.x patch updates
+sidebar_label: v3.0.x patches
+toc_max_heading_level: 3
+---
+
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Patch releases**, Late May 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Risk Management",
+    newFeatures: [
+      "P4SaMD now includes a full Risk Management module compliant with ISO 14971: a 5×5 severity/probability risk matrix with automatic risk level computation.",
+      "A complete status lifecycle: Identified → Analyzed → Mitigation Required → Under Control → Verified → Accepted.",
+      "Control measures with verification tracking and residual risk documentation.",
+      "Bidirectional traceability to requirements and test cases.",
+      "CSV import and export for the risk register.",
+      "Bulk operations for efficient risk management.",
+    ],
+  },
+  {
+    name: "Requirements",
+    improvements: [
+      "Requirement quality is now assessed automatically every time you create or edit a requirement. Quality badges (Very High, High, Low) update in real time without any manual trigger. While a new score is being computed, the badge is temporarily hidden.",
+      "CSV import now gives per-row validation feedback. Valid rows are imported even when other rows contain errors (partial-success behavior), so you no longer need to fix all issues in a file before any requirements are created.",
+    ],
+    bugFixes: [
+      "Fixed requirements type filter where selecting PRS or SRS showed items of the opposite type.",
+      "Fixed requirements export where parent display IDs were not resolved correctly when parent items were excluded by filters.",
+    ],
+  },
+  {
+    name: "Brownfield Import",
+    improvements: [
+      "The Brownfield evaluation now tracks progress in real time through four processing phases: Document Preparation, Extraction, Payload Crafting, Evaluation.",
+      "Two new metrics are available after completion, Compliance Health Score and Traceability Coverage, and evaluation results can be exported in PDF and CSV formats.",
+    ],
+  },
+  {
+    name: "Version Management",
+    improvements: [
+      "New projects now start with a default workspace version named main (previously v1.0).",
+    ],
+  },
+]} />
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | v3.0.1 | v3.0.2 |
+|---|---|---|
+| Frontend | 0.5.1 | 0.5.0 |
+| Backend | 0.5.0 | 0.5.0 |
+| Policy Engine | 0.8.0 | 0.8.0 |

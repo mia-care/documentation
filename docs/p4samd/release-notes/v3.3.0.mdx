@@ -1,0 +1,72 @@
+---
+id: v3.3.0
+title: P4SaMD v3.3.0
+sidebar_label: v3.3.0
+toc_max_heading_level: 3
+---
+
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Minor release**, 9 July 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+Version 3.3 focuses on administrative visibility and evaluation reliability: organization admins get a clearer view of tenant status and plan usage, Product Information now keeps a change history, and both Brownfield and AI-assisted evaluations recover more gracefully from interruptions.
+
+:::caution Brownfield evaluation accuracy fix
+This release fixes a defect in the Brownfield compliance check where certain gaps could be reported as compliant when they were not. If you rely on a Brownfield evaluation completed before 9 July 2026, re-run the evaluation (using the new **Retry Evaluation** button, or by starting a new session) to get corrected results.
+:::
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Organization & Members",
+    newFeatures: [
+      "The organization Settings page is now organized into three tabs: Information, Members, and AI Configuration, all still restricted to the Admin role. The new Information tab shows a Tenant Overview card (organization name and status) and a Subscription Plan card (current plan tier, users and projects in use against your plan's limits).",
+    ],
+  },
+  {
+    name: "Product Configuration",
+    newFeatures: [
+      "The Product page (Configuration → Product in the project sidebar) now has two tabs: Details (the existing view/edit form) and History. The History tab lists every change made to the product's metadata: product name, description, intended use, safety classification, target market region, regulatory frameworks, and AI-powered type. Each entry shows who made the change and when, and a filter narrows the feed to a single field.",
+    ],
+  },
+  {
+    name: "Brownfield Import",
+    improvements: [
+      "Retry Evaluation is now available on a failed evaluation. Open the failed session's Evaluation page and click Retry Evaluation to resubmit the same materials for a fresh evaluation without redoing the wizard.",
+      "The gap analysis now surfaces a normative reference for more gaps, drawing on additional regulatory metadata (such as the specific article or regulation) supplied by the applicable framework.",
+    ],
+  },
+  {
+    name: "AI Evaluations",
+    improvements: [
+      "An evaluation that stalls (for example, because of a slow or unresponsive AI provider) now fails with a clear error after a bounded wait instead of remaining in progress for hours. This covers Requirement quality-score, Brownfield, and Whisper evaluations.",
+      "An evaluation left in progress by a platform restart is now automatically detected and marked as failed shortly afterward, instead of appearing to run indefinitely, so you know when it is safe to retry.",
+      "Evaluations are no longer at risk of being incorrectly marked as failed during routine platform maintenance.",
+    ],
+  },
+  {
+    name: "Whisper AI Assistant",
+    bugFixes: [
+      "Resuming a Whisper chat conversation after confirming a proposed action no longer occasionally fails to send your next message.",
+    ],
+  },
+  {
+    name: "AI Configuration",
+    bugFixes: [
+      "All AI-powered evaluation workloads (Requirement Quality Score, Brownfield analysis, and Whisper compliance suggestions) now use your organization's own configured Evaluation credentials end to end for every request.",
+    ],
+  },
+]} />
+
+## For developers
+
+The requirements REST API and MCP tool catalog gained new capabilities for managing requirement hierarchy programmatically: re-parenting a requirement, setting labels and an initial status at creation, endpoints for managing sections, and creating requirement-to-requirement traceability links. These are currently available via the API and MCP only; UI support is planned for a future release.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.8.0 |
+| Backend | 0.8.0 |
+| Policy Engine | 0.9.0 |

@@ -1,0 +1,35 @@
+---
+id: v3.1.1
+title: P4SaMD v3.1.1
+sidebar_label: v3.1.1
+toc_max_heading_level: 3
+---
+
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Patch release**, 12 June 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+A maintenance release that migrated file storage to a managed object store.
+
+:::warning Breaking change
+**Files uploaded before this release are not accessible afterward.** No data was migrated between the old storage and the new GCS bucket, so any previously uploaded files must be re-uploaded, including design files in the System Design section. This was an accepted trade-off given the platform's current internal-only audience and the small volume of stored data.
+:::
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Platform & Infrastructure",
+    improvements: [
+      "The self-hosted file storage backend was replaced with a managed Google Cloud Storage (GCS) bucket across all environments. This removes a single point of failure (an unreplicated storage pod) and the risk of data loss on restart, and simplifies credential management.",
+    ],
+  },
+]} />
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.6.0 |
+| Backend | 0.6.0 |
+| Policy Engine | 0.8.0 |

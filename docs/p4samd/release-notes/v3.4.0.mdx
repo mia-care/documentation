@@ -1,0 +1,115 @@
+---
+id: v3.4.0
+title: P4SaMD v3.4.0
+sidebar_label: v3.4.0
+toc_max_heading_level: 3
+---
+
+import { FeatureBox, FeatureGrid } from '@site/src/components/FeatureBox';
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Minor release**, 6 August 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+Version 3.4 introduces native **Software Bill of Materials (SBOM)** generation and a new **approval workflow for uploaded unit test reports**, alongside smaller improvements to the Requirements and System Overview pages.
+
+<FeatureGrid>
+
+<FeatureBox icon="📦" title="Native SBOM Generation">
+
+P4SaMD now generates a CycloneDX Software Bill of Materials directly, with no separate scanning tool or CI/CD integration required. Trigger a scan manually, automatically on a repository/version change, or on a daily/weekly schedule, then browse components, compare versions, and export.
+
+</FeatureBox>
+
+<FeatureBox icon="✅" title="Run Approval & Guided Traceability Review">
+
+Uploaded unit test reports now go through an approval lifecycle: Incomplete → Traceability Required → Ready for Approval → Pending Third-Party Approval → Approved. A submit-for-approval flow sends a report to a designated reviewer, and an opt-in guided review walks you through linking test results to software items first.
+
+</FeatureBox>
+
+</FeatureGrid>
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "SBOM",
+    newFeatures: [
+      "Every software item with a resolvable repository link now has an SBOM tab that generates and stores its Software Bill of Materials automatically, triggered manually, on a repository/version change, or on a configurable daily/weekly schedule. See the SBOM handbook page for the full walkthrough.",
+      "A version selector lets you browse SBOMs across different versions or refs of the same software item, plus a diff view between any two scans.",
+      "A project-wide SBOM view on the System Design page aggregates components across all software items, with its own diff and export.",
+      "Manual import, with a preview step, is available for software items that aren't backed by a resolvable git reference.",
+      "Each component carries a per-version status and notes, so you can record that a component has been reviewed and why.",
+    ],
+  },
+  {
+    name: "Verification",
+    newFeatures: [
+      "Uploaded unit test reports now have a Run Approval view covering their full approval lifecycle. Submitting a report for approval routes it to a designated project reviewer; if the run contains failing test cases, a rationale is required before it can be submitted. Reports also surface non-blocking traceability gaps (test cases not yet linked to a software item or requirement), and an opt-in guided traceability review setting walks you through resolving those links before approval.",
+    ],
+    improvements: [
+      "The verification table's Last Result column now shows a hover popover with test result details.",
+    ],
+    bugFixes: [
+      "The unit test report list's name filter now matches the uploaded file name instead of an optional label.",
+    ],
+  },
+  {
+    name: "System Overview",
+    improvements: [
+      "The Product Progression Score card has been redesigned with a fuller breakdown and clearer messaging for items that are tracked but not yet progressed.",
+    ],
+    bugFixes: [
+      "The Product Progression Score calculation and display have been corrected.",
+    ],
+  },
+  {
+    name: "Requirements",
+    improvements: [
+      "The Requirement Detail page layout has been overhauled, including a redesigned text editor for requirement content.",
+      "Requirements gained a Change parent action with a picker.",
+    ],
+    bugFixes: [
+      "Requirement history tab entries are now ordered correctly.",
+    ],
+  },
+  {
+    name: "Risk Management",
+    bugFixes: [
+      "Risk history tab entries are now ordered correctly.",
+    ],
+  },
+  {
+    name: "System Design",
+    bugFixes: [
+      "The software item name displayed incorrectly in the System Design tree in some cases.",
+    ],
+  },
+  {
+    name: "Organization & Members",
+    bugFixes: [
+      "Unlimited plans now surface correctly in the member-invite flow, and the invite flow's plan-limit messaging has been clarified.",
+      "Seat-limit enforcement is now consistent with the limits shown on the tenant Information tab.",
+    ],
+  },
+  {
+    name: "Authentication & Security",
+    newFeatures: [
+      "A failed login attempt on your account now triggers an email notification, including the date/time and originating IP address.",
+    ],
+  },
+]} />
+
+## For developers
+
+- Fixed an MCP defect where creating a software item or SOUP entity via the MCP tool catalog always failed, and corrected an error message that referenced the wrong domain for software-item hierarchy violations.
+- Requirement↔requirement traceability MCP tools now propagate a real request ID on error responses, for easier correlation when debugging.
+- Evaluation stall detection (introduced in v3.3.0) now allows a longer window before failing a stalled job, reducing false positives on legitimately slow evaluations.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.9.0 |
+| Backend | 0.9.0 |
+| SBOM Creator | 0.1.1 |
+| Policy Engine | 0.10.0 |

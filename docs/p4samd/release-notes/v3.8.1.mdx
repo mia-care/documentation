@@ -1,0 +1,39 @@
+---
+id: v3.8.1
+title: P4SaMD v3.8.1
+sidebar_label: v3.8.1
+toc_max_heading_level: 3
+---
+
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Patch release**, 11 November 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+A maintenance release that gives long-running AI evaluations and large document imports more time to finish. No new features and no changes to the user interface.
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Brownfield Import",
+    improvements: [
+      "Gap analyses and other AI evaluations on large document sets are far less likely to be stopped early. An evaluation is now treated as stuck only after two hours without progress, instead of twenty minutes.",
+      "Extracting content from large or complex documents now has up to thirty minutes to complete, instead of five, so these documents no longer fail with a timeout error.",
+    ],
+  },
+]} />
+
+## Upgrade notes
+
+- No action is required. The backend, frontend and all other services stay at the versions shipped with v3.8.0.
+- Evaluations that failed with a stalled or timed-out error on v3.8.0 can be started again.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.13.0 |
+| Backend | 0.13.0 |
+| SBOM Creator | 0.1.5 |
+| Policy Engine | 0.13.0 |
+| Admin Console | 0.1.2 |

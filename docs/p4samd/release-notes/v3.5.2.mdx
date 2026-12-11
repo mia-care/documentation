@@ -1,0 +1,42 @@
+---
+id: v3.5.2
+title: P4SaMD v3.5.2
+sidebar_label: v3.5.2
+toc_max_heading_level: 3
+---
+
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Patch release**, 11 September 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+A frontend-only patch release with two interface fixes, in System Design and in Risk Management. No new features.
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "System Design",
+    bugFixes: [
+      "Adding a child item under a Software Item is no longer blocked by the parent item's own type. You can now add a child under a SOUP, a Software Unit, or an item not marked as a medical device, as long as you have write access to the project.",
+    ],
+  },
+  {
+    name: "Risk Management",
+    bugFixes: [
+      "A control measure's linked-item badges no longer stretch the card on the Controls tab when a measure has many links. Badges beyond the first three now collapse into a \"+N\" indicator; hover it to see the rest in a scrollable list. The same fix applies to the \"Control measure applied\" summary shown on a risk's Evaluation tab.",
+    ],
+  },
+]} />
+
+## Upgrade notes
+
+- This release only changes the frontend. The backend requirement stays at v0.10.1 or later, unchanged from v3.5.1.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.10.2 |
+| Backend | 0.10.1 |
+| SBOM Creator | 0.1.2 |
+| Policy Engine | 0.10.1 |

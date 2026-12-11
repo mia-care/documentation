@@ -1,0 +1,79 @@
+---
+id: v3.2.0
+title: P4SaMD v3.2.0
+sidebar_label: v3.2.0
+toc_max_heading_level: 3
+---
+
+import { FeatureBox, FeatureGrid } from '@site/src/components/FeatureBox';
+import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
+
+**Minor release**, 30 June 2026. See all releases in the [v3.x release notes](./v3.0.mdx).
+
+Version 3.2 introduces **Whisper**, the in-platform AI assistant, together with the tenant-level **AI configuration** that powers it. This is the first release of the AI advisor capability previously on the roadmap.
+
+<FeatureGrid>
+
+<FeatureBox icon="🤖" title="Whisper AI Assistant">
+
+A new AI assistant available on every project page, opened from the sparkles icon in the top bar. Whisper surfaces **compliance suggestions** for the active version and offers an interactive **chat** that can read your project and propose changes for you to confirm.
+
+</FeatureBox>
+
+<FeatureBox icon="🔎" title="Compliance Suggestions">
+
+Whisper analyzes your active version and lists AI-detected compliance findings, sorted by priority, each with a normative reference, reasoning, remediation steps, and a confidence indicator. You can run a fresh analysis on demand and dismiss, resolve, or reopen each finding.
+
+</FeatureBox>
+
+<FeatureBox icon="💬" title="Conversational Chat with Confirmable Actions">
+
+Ask Whisper questions in natural language and get streamed answers. When the assistant proposes a change to your data (for example creating a requirement), it presents a **Confirm / Decline** card. Nothing is changed without your explicit approval, and every confirmed or declined action is recorded in the audit log.
+
+</FeatureBox>
+
+<FeatureBox icon="⚙️" title="AI Configuration & LLM Profiles">
+
+Administrators can enable AI features per organization and assign an LLM provider and model to each workload (**Chat** and **Evaluation**) from a new **LLM Profiles** settings page, with live credential validation. Providers can expose an allow-list of selectable chat models, and the live model list can be discovered directly from the provider.
+
+</FeatureBox>
+
+</FeatureGrid>
+
+:::note Beta · available on request
+The Whisper AI Assistant ships in **beta** in v3.2.0 and is **available on request**. It is not enabled by default. Contact Mia-Care to have it enabled for your organization. Coverage and proactive guidance will expand in upcoming releases.
+:::
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Whisper AI Assistant",
+    newFeatures: [
+      "The Whisper panel slides in from the right (and can be expanded to full page) and shows the current project and version context. Its Compliance Suggestions mode lists AI-detected findings for the active version, each opening a detail drawer (priority, category, normative reference, description, reasoning, remediation steps, confidence). Analyze now triggers a fresh analysis; findings can be dismissed or resolved, with an optional reason and an undo, and a freshness label shows how recently the analysis ran. The top-bar badge shows the count of open findings.",
+      "Its Chat mode is a conversational assistant with token-by-token streaming, persisted conversations you can resume or delete, and a per-message model picker. Proposed mutating actions require Confirm / Decline, and assistant messages are clearly marked as AI-generated.",
+    ],
+  },
+  {
+    name: "AI Configuration",
+    newFeatures: [
+      "Configure AI provider credentials separately for the Chat and Evaluation workloads from a new LLM Profiles page under Settings (Admin-only), so you can, for example, use one provider for chat and another for compliance evaluation. AI features are gated behind a per-organization AI features toggle.",
+    ],
+    improvements: [
+      "LLM provider API keys are now stored encrypted at rest (AES-256-GCM) in the database, removing the previous external secrets-manager dependency.",
+    ],
+  },
+]} />
+
+## For developers
+
+- The MCP tool catalog grew to **17 tools**, adding risk-management and software-item domain tools, now shared as a single source of truth with the Whisper agent.
+- AI assistant activity (confirmed/declined actions and conversation creation) is now written to the audit log.
+
+## Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.7.0 |
+| Backend | 0.7.0 |
+| Policy Engine | 0.8.0 |
