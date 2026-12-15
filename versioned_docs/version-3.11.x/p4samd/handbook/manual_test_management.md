@@ -57,7 +57,7 @@ Each execution is bound to the test revision that was approved when it was creat
 Sometimes a manual test was carried out earlier, outside P4SaMD. A project Admin can record it so that the result is kept with the rest of your evidence.
 
 1. Open the test case page and choose **Record past execution** in the **Start execution** menu, or click **Record past execution** in the **Manual executions** toolbar. The test must have an approved revision.
-2. Choose who performed the test: a current project member, someone who has since left the project, or someone else. For someone else, enter the name, role and organisation. This does not create an account.
+2. Choose who performed the test: a current project member, someone who has since left the project, or someone else. For someone else, enter the name, role and organization. This does not create an account.
 3. Choose the overall result, **Pass** or **Fail**. These two are the only required fields.
 4. Optionally enter the date of performance (any day up to today, never a future day), the reason for the late entry, the evidence files, the result of each step, and the declaration.
 5. Click **Complete**. A record you leave open can be continued later with **Continue recording**.
