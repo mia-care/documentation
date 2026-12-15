@@ -50,6 +50,18 @@ A patch release that lets a project Admin record a manual test that was carried 
 - No action is required. Because completed manual executions now count as results, the pass and fail figures on test cases and in generated documents may change for projects that run manual tests.
 - A manual test with no result recorded is listed as Not Run and is never used as evidence.
 
+#### Components in this release
+
+The table lists the components that make up this release and their versions, so that you can tie the product version to the software it contains.
+
+| Component | Version |
+|---|---|
+| Frontend | 0.16.1 |
+| Backend | 0.16.1 |
+| SBOM Creator | 0.1.10 |
+| Policy Engine | 0.14.1 |
+| Admin Console | 0.1.3 |
+
 ### P4SaMD v3.11.0, 10 December 2026
 
 This release adds vulnerability detection. P4SaMD now checks the components of your SBOMs against public advisories, lets you evaluate each finding with a recorded decision and rationale, links findings to the risks and SOUP items they affect, and exports them as a CycloneDX VEX document or a CSV report. It also shows where an automatically imported test report came from, reads declared dependencies of Gradle projects without a lockfile, lets Whisper use an AI endpoint of its own, and keeps connected AI clients signed in.
