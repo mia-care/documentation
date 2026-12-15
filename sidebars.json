@@ -221,6 +221,10 @@
           },
           "items": [
             {
+              "id": "p4samd/release-notes/v3.11.1",
+              "type": "doc"
+            },
+            {
               "id": "p4samd/release-notes/v3.11.0",
               "type": "doc"
             },

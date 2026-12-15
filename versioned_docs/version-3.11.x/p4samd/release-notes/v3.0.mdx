@@ -10,7 +10,45 @@ import ReleaseNoteAccordion from '@site/src/components/ReleaseNoteAccordion';
 
 Releases are grouped by the month they shipped, newest first.
 
-## December 2026 (v3.11.0)
+## December 2026 (v3.11.0 to v3.11.1)
+
+### P4SaMD v3.11.1, 15 December 2026 (patch)
+
+A patch release that lets a project Admin record a manual test that was carried out earlier and outside P4SaMD, and that makes completed manual executions count as results in your test cases and in the generated documents. See [Manual Test Management](../handbook/manual_test_management.md#recording-a-past-execution).
+
+<ReleaseNoteAccordion areas={[
+  {
+    name: "Verification",
+    newFeatures: [
+      "Record a past execution. A project Admin can record a manual test that was performed earlier and outside P4SaMD, from the test case page and from the Manual executions toolbar. The performer can be a current project member, someone who has since left the project, or an external person entered as name, role and organisation, which creates no account.",
+      "Only the overall result (Pass or Fail) and the performer are required. The date of performance, the reason for the late entry, the evidence, the step results and the declaration are optional. A future date is refused, and a record you leave open can be continued later.",
+      "Records entered afterwards are easy to tell apart. They carry a Recorded afterwards badge in the executions list, in the execution header and in the Executions card, and show Performed by, Performed on, Entered by and Completed by separately. They have no due date, no executor and no Rerun. A record with no date of performance reads Date of performance not recorded, instead of showing the entry date.",
+      "Filter by origin. The Manual executions toolbar has a new Origin filter with Performed in the system and Recorded afterwards. Admin and QA members also see a line such as N of M completed results were recorded afterwards above the table. It is for information only, with no threshold or warning.",
+    ],
+    improvements: [
+      "One Start execution button on the manual test case page. Assign an execution is renamed Create an execution everywhere, and it sits next to Record past execution as the two items of a single Start execution menu. The button is hidden when the test case has no Approved revision, and Record past execution is available to Admins only. Download history is now an icon button.",
+      "Manual tests now appear in your test cases. The test case list, its filters and statistics, the test list export, the Traceability Matrix export and requirement coverage all show the same latest result as the test case page, manual executions included. A test case whose latest result is manual now counts in the passed and failed figures.",
+    ],
+  },
+  {
+    name: "Documentation Hub",
+    improvements: [
+      "Completed manual executions, whether performed in the system or recorded afterwards, now appear as results and as evidence in the generated test report, Traceability Matrix, release note and detailed design. Until now a manual test was printed as Not executed however carefully it had been recorded.",
+      "A result recorded afterwards is printed with a Retrospective record marking, the performer and the date of performance.",
+    ],
+  },
+  {
+    name: "Whisper AI Assistant",
+    newFeatures: [
+      "An assistant can record a past execution for you, with the same rules and checks as the form.",
+    ],
+  },
+]} />
+
+#### Upgrade notes
+
+- No action is required. Because completed manual executions now count as results, the pass and fail figures on test cases and in generated documents may change for projects that run manual tests.
+- A manual test with no result recorded is listed as Not Run and is never used as evidence.
 
 ### P4SaMD v3.11.0, 10 December 2026
 
