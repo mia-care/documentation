@@ -137,6 +137,11 @@
           "type": "doc"
         },
         {
+          "id": "p4samd/handbook/webhooks",
+          "label": "Webhooks",
+          "type": "doc"
+        },
+        {
           "label": "Brownfield Import",
           "type": "category",
           "items": [
