@@ -84,11 +84,27 @@ const FAQ_DATA = [
       },
       {
         q: "How does Mia-Care P4SaMD handle my data when using AI features?",
-        a: "Mia-Care does not provide any AI foundation models. You connect your own models to P4SaMD, so your data is processed only by the AI provider you choose and under the terms you have agreed with that provider.",
+        a: "Mia-Care does not provide any AI foundation models. You connect your own models to P4SaMD, so AI requests go only to the provider or endpoint you choose, under the terms you have agreed with that provider. P4SaMD does not train models with your data. On the multi-tenant SaaS, Mia-Care also keeps a trace of each evaluation request and answer to monitor quality and cost; a Dedicated SaaS or an on-premise installation can exclude this. See Working with AI under How to Work with P4SaMD.",
       },
       {
         q: "Does P4SaMD mask sensitive data before sending it to my LLM?",
-        a: "No. At the moment there is no masking step that prevents sensitive data from being sent to your LLM. Since the LLM is yours and Mia-Care does not supply any LLM as part of the subscription, data privacy is governed by your own provider agreements and configuration.",
+        a: "No. At the moment there is no masking step that prevents sensitive data from being sent to your LLM. Since the LLM is yours and Mia-Care does not supply any LLM as part of the subscription, data privacy is governed by your own provider agreements and configuration. Do not put patient or personal data in requirements, risks or analyzed documents.",
+      },
+      {
+        q: "Can P4SaMD work without AI?",
+        a: "Yes. Requirements, risks, traceability, verification, SBOM, vulnerabilities, versions and document generation never use a language model. AI features are off for a new organization, and only an Admin can turn them on. To be sure no request reaches a model, keep them off and do not configure any LLM Profile. See Working with AI under How to Work with P4SaMD.",
+      },
+      {
+        q: "How long does P4SaMD keep the data used by AI features?",
+        a: "There is no automatic expiry today. AI results and the log of each evaluation request, with its full prompt and answer, are kept for the life of your organization so that every result can be traced back to its input. Chat conversations and Brownfield sessions are kept until a user deletes them. At the end of the subscription, contact Mia-Care to agree the deletion of your data. See Working with AI under How to Work with P4SaMD.",
+      },
+      {
+        q: "Is my source code sent to the LLM?",
+        a: "Only by the Brownfield analysis, which a user starts by hand, and only when a Git repository is added as a source. P4SaMD sends a selection of compliance-relevant files, excludes tests, third-party code and any file containing a secret, and records a manifest of what was selected. SBOM generation reads the repository but uses no AI. See Working with AI under How to Work with P4SaMD.",
+      },
+      {
+        q: "What if our privacy requirements are very strict?",
+        a: "Choose a Dedicated SaaS built to your specifications, such as region, AI endpoint and retention, or install P4SaMD on your own infrastructure with a model you host, so that no data leaves your network. See Working with AI under How to Work with P4SaMD.",
       },
       {
         q: "Does Mia-Care P4SaMD provide any control over AI costs?",

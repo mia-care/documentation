@@ -40,7 +40,9 @@
     "Velero",
     "Whisper",
     "Codebeamer",
-    "Jama"
+    "Jama",
+    "Langfuse",
+    "ecosyste"
   ],
   "ignoreWords": [],
   "dictionaries": [
