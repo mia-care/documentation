@@ -1,0 +1,177 @@
+---
+id: working-with-ai
+title: Working with AI in P4SaMD
+sidebar_label: Working with AI
+slug: working-with-ai
+---
+
+import { NextSteps } from '@site/src/components/StepGuide';
+
+P4SaMD has AI features, and you decide whether to use them. This page is for teams that want to know exactly what happens to their data before they turn anything on: what the AI features do, how to adapt them or switch them off, what P4SaMD does without any AI at all, which data reaches a model, and what is kept afterwards.
+
+The short answers:
+
+- **P4SaMD works without an LLM.** Requirements, risks, traceability, verification, SBOM, vulnerabilities, versions and generated documents do not use AI.
+- **AI is off until you turn it on.** A new organization starts with AI features disabled, and only an organization Admin can enable them.
+- **The model is yours.** Mia-Care does not supply or resell an LLM. P4SaMD sends AI requests only with the credentials you configure, to the provider or endpoint you choose.
+- **Source code reaches a model only in one place**, the Brownfield analysis, which you start by hand, and only a selection of the repository is sent.
+- **If your privacy requirements are strict**, choose a Dedicated SaaS built to your specifications, or install P4SaMD on your own infrastructure.
+
+## What P4SaMD does without AI
+
+Most of P4SaMD is deterministic. These features never call a language model, whether AI is on or off:
+
+| Area | What you can do |
+|---|---|
+| [Requirements](../handbook/requirements.mdx) | Write, review, approve, version and import user and software requirements |
+| [Risks](../handbook/risks.md) | Manage hazards, risks and control measures following ISO 14971 |
+| Traceability | Link requirements, risks, software items and tests, and see coverage |
+| Verification | Manage test cases and executions, and [acquire unit test reports](../handbook/unit_test_acquisition.md) from CI |
+| [SBOM](../handbook/sbom.md) and vulnerabilities | Generate the SBOM from your repository and check components against public vulnerability databases |
+| [Versions](../handbook/version_management.mdx) | Baseline the product at each release |
+| [Documents](../handbook/documentation_hub.md) | Generate regulatory documents from your templates and data |
+| [MCP](../mcp/overview.md) | Let your own AI assistant read and update P4SaMD. The assistant, and its model, are yours: P4SaMD only answers its calls |
+
+These features need an LLM:
+
+| Feature | What the model does | When it runs |
+|---|---|---|
+| Requirement Quality Score | Scores the quality of a requirement | Automatically, when a requirement is created, edited or imported |
+| [Whisper](../handbook/whisper.md) compliance suggestions | Checks the requirements of a version against the selected regulations | Automatically after changes, or when a user chooses **Analyze now** |
+| Whisper chat | Answers questions and proposes changes, which a user must confirm | When a user writes to it |
+| [Brownfield analysis](../handbook/brownfield/overview.mdx) | Assesses an existing product's documents and code against a regulation | Only when a user starts it |
+
+A team that never turns AI on keeps the whole lifecycle in P4SaMD. It does the regulatory checks that Whisper and the Brownfield analysis would suggest by hand, as it would without P4SaMD.
+
+## Turning AI on and off
+
+AI features are controlled per organization. A new organization starts with them **off**.
+
+- **Who:** only a user with the **Admin** role in the organization. See [Roles and Permissions](../security/roles_permissions.md).
+- **Where:** **Settings** > **AI Configuration**, with the switch in the **AI Assistant** card. The rest of the documentation calls it the **AI features** switch.
+- **Whisper** is also enabled per organization on request. Until Mia-Care enables it, it does not appear at all.
+
+When the switch is **off**:
+
+- Whisper chat is unavailable, and the Whisper panel says that AI features are disabled.
+- Requirements are not scored or evaluated automatically when they change. Nothing is sent to a model when you create, edit or import requirements.
+- The Quality column is hidden from the requirements table.
+- Your LLM Profiles are kept, so turning the switch back on restores everything.
+
+The switch does not yet stop two features that a user starts by hand: **Analyze now** in Whisper and the **Brownfield analysis**. Both still run if an Evaluation profile is configured. To be certain that **no request** reaches a model, turn the switch off **and** remove the Evaluation and Chat profiles on the **LLM Profiles** page, or never configure them. Without a profile, P4SaMD has no credentials to call any model: there is no Mia-Care key to fall back on, so the request is refused.
+
+## Adapting AI to your organization
+
+When you do turn AI on, you choose what runs and where. The setup is described in [AI Configuration](../handbook/ai_configuration.md); this section summarizes the choices.
+
+- **Your provider and your model.** Configure Anthropic, OpenAI or an Azure OpenAI deployment with your own API key. Requests are billed to your account, under your agreement with that provider.
+- **Your own gateway or a model you host.** Point P4SaMD at an OpenAI-compatible endpoint, such as your company's AI gateway or a model you run yourself. See [Using your own AI endpoint](../handbook/ai_configuration.md#using-your-own-ai-endpoint). On an on-premise installation, the endpoint can be on your private network once your administrator approves its host.
+- **One model per purpose.** The **Evaluation** workload (Quality Score, Whisper suggestions, Brownfield analysis) and the **Chat** workload (Whisper chat) are configured separately. You can configure only one of them, and leave the features that depend on the other one off.
+- **The models your users may pick.** For chat, an Admin sets the list of models users can choose from.
+- **The regulations that apply.** The frameworks selected for each product decide what the evaluation checks. Rules specific to your organization can be agreed with Mia-Care as part of an engagement.
+- **Your budget.** P4SaMD does not cap spending. Set spend limits or budget alerts with your provider before enabling AI on an active project. See [Cost management](../handbook/ai_configuration.md#cost-management).
+
+Your provider keys are stored encrypted (AES-256-GCM) and are never sent back to the browser. P4SaMD does not train or fine-tune any model with your data.
+
+## What data reaches the model
+
+Each AI feature sends only what it needs for its task:
+
+| Feature | Data sent to your provider |
+|---|---|
+| Requirement Quality Score | The requirement being scored: title, description, acceptance criteria, type, level, priority, status and labels |
+| Whisper compliance suggestions | The requirements of the version being checked, with the regulatory rules they are checked against |
+| Whisper chat | The user's messages and the P4SaMD records the assistant reads to answer them, such as requirements, risks, tests or SBOM components |
+| Brownfield analysis | The intended use and classification you enter, the text extracted from the documents you upload, and a selection of the source code (see [Code analysis](#code-analysis)) |
+
+Documents uploaded for a Brownfield analysis are converted to text inside P4SaMD, not by an external service.
+
+P4SaMD does **not** mask or anonymize content before sending it. Whatever is in your requirements, documents or selected code reaches your provider as it is. This is why the choice of provider, and of the terms you agree with it, matters: many providers offer enterprise terms that exclude training on your data and shorten or remove their own retention. Do not put patient data or personal data in requirements, risks or the documents you analyze. A regulated software lifecycle seldom needs it.
+
+## Data retention
+
+P4SaMD keeps the results of AI features and the record of how they were produced, so that a finding can be traced back to its input when an auditor asks. There is no automatic expiry today: the data below is kept for as long as your organization exists, unless a user deletes it.
+
+| Data | Where it is kept | How long |
+|---|---|---|
+| AI results: quality scores, Whisper findings, Brownfield gap analysis | P4SaMD database | Until deleted, or for the life of the organization |
+| Log of each evaluation request: the full prompt and answer, model and token count | P4SaMD database | For the life of the organization |
+| Whisper chat conversations | P4SaMD database | Until the user deletes the conversation |
+| Brownfield sessions, uploaded documents and extracted text | P4SaMD database and storage | Until a user deletes the session or document |
+| Traces of AI requests (multi-tenant SaaS only, see below) | AI observability service operated by Mia-Care | For the life of the organization |
+| Prompts and answers on the provider's side | Your LLM provider | As set by your agreement with the provider |
+
+**Multi-tenant SaaS.** Evaluation requests, and chat requests sent through a custom endpoint, pass through an AI gateway operated by Mia-Care. The gateway records each request and answer, with its organization, model, tokens and cost, in an AI observability service (Langfuse) that Mia-Care operates. Mia-Care uses these traces to monitor the quality and cost of the AI features and to investigate problems. They are not used to train models and are not shared with third parties. If this does not fit your policies, choose a [Dedicated SaaS](#when-privacy-requirements-are-strict) or an on-premise installation.
+
+**On-premise.** No AI data leaves your installation except the requests to the model endpoint you configure. The built-in observability service is optional and disabled by default; if you enable it, it runs inside your cluster.
+
+**When you leave.** At the end of your subscription, contact Mia-Care to agree the deletion of your organization's data, AI logs and traces included. Keep an export of anything your records retention policy requires first.
+
+## Code analysis
+
+Code analysis is usually the part that worries security teams most, so here is the complete picture.
+
+### Which features read your code
+
+| Feature | Reads the repository | Sends code to an LLM |
+|---|---|---|
+| Brownfield analysis | Yes, if you add a Git repository as a source | **Yes**, a selection of files |
+| SBOM generation | Yes | No |
+| Unit test acquisition | No, it reads test reports from CI | No |
+| Every other feature | No | No |
+
+### Brownfield analysis
+
+The Brownfield analysis is the only feature that sends source code to a model, and it never runs on its own. A user starts it from the Brownfield wizard. Adding a repository is optional: you can run the analysis on uploaded documents only. Source code archives (`.zip`, `.tar`) uploaded as documents are not unpacked or read.
+
+When you add a repository:
+
+1. **Access.** You give the repository address and, for a private repository, an access token. P4SaMD stores the token encrypted and uses it only to read. Give it the narrowest read-only scope your Git provider offers, limited to that repository, and revoke it once the analysis is done if you do not plan to repeat it.
+2. **Copy.** P4SaMD takes a shallow copy of the branch or tag you choose into a temporary folder, and deletes the folder when the selection is done. Choose the tag of the release you want assessed.
+3. **Selection.** P4SaMD does not send the whole repository. It sorts every file into three groups:
+   - **Kept**: read in full. These are files in areas that matter for compliance (logging and audit, authentication and security, consent and retention, human oversight, AI pipeline, error handling, user-facing text, configuration), the data model, CI and deployment files, and the main build and dependency files.
+   - **Mapped**: listed by folder with file counts, without their content.
+   - **Excluded**: everything else, such as tests, documentation, third-party and generated code, lock files and binaries. Any file in which a secret is detected is excluded too.
+4. **Transparency.** The same commit always gives the same selection, and P4SaMD records a manifest of every file in each group with the reason for the decision. You can read and export it, and set paths to include or exclude, through the API.
+5. **Limits.** A very large selection (over about 1,000,000 tokens) is refused before anything is sent, and the message names the largest parts so you can narrow it.
+
+The selected code is part of the evaluation request, so it is kept as described in [Data retention](#data-retention): in the request log in the P4SaMD database and, on the multi-tenant SaaS, in the AI request traces.
+
+For details on the wizard, see [Brownfield Import Wizard](../handbook/brownfield/import-wizard.mdx).
+
+### SBOM generation
+
+The SBOM scan copies the repository, lists its components and licenses, and deletes the copy when the scan ends. No AI is involved. To identify and enrich components, P4SaMD looks up **package names and versions**, never code, in public services: OSV for vulnerabilities, deps.dev and ecosyste.ms for package metadata, and Maven Central (or your mirror) for Java dependencies. On an on-premise installation these lookups can be switched off.
+
+## When privacy requirements are strict
+
+Some organizations cannot accept a shared environment or any processing outside their control. For them we recommend one of two deployments, both with the same features as the multi-tenant SaaS.
+
+**Dedicated SaaS with your specifications.** Mia-Care runs P4SaMD for you alone, on a dedicated cluster, database and storage. You define the specifications: the region, the network access, the AI gateway and model endpoint to use, whether AI request traces are kept and where, and the retention periods that apply. Mia-Care still operates the platform. See [SaaS deployment](../installation/saas.mdx#dedicated-saas).
+
+**On-premise installation.** P4SaMD runs on your Kubernetes infrastructure and all data stays there. You choose the model, including one you host on your own network, so that no requirement, document or line of code leaves your perimeter. You own backups, retention and deletion, and the installation can work without being published on the internet. See [On-premise installation](../installation/on-premise.mdx).
+
+| Your concern | Recommended setup |
+|---|---|
+| We do not want AI at all | Any deployment, AI features left off and no LLM Profile configured |
+| Our data may go to our approved LLM provider, but nowhere else | Dedicated SaaS with AI request traces disabled, or on-premise |
+| Data must stay in a given region | Dedicated SaaS in that region, or on-premise |
+| No source code may leave our network | On-premise with a self-hosted model, or no repository in Brownfield analysis |
+| Nothing may leave our network | On-premise with a self-hosted model and external lookups disabled |
+
+## Checklist for your security review
+
+- Decide whether you need AI features at all. Everything else works without them.
+- If you do, agree terms with your LLM provider that cover training on your data and retention.
+- Configure only the workloads you need, and set spend limits with the provider.
+- Tell your team not to put personal or patient data in requirements, risks or analyzed documents.
+- For Brownfield analysis, use a read-only token scoped to one repository, analyze a release tag, and check the file manifest.
+- Choose the deployment that matches your data policy, using the table above.
+
+For any question not answered here, contact Mia-Care.
+
+<NextSteps items={[
+  { icon: '⚙️', label: 'Configure AI features and LLM Profiles', to: '../../handbook/ai-configuration' },
+  { icon: '🏗️', label: 'Compare deployment options', to: '../../installation/installation_overview' },
+  { icon: '🔍', label: 'Run a Brownfield analysis', to: '../../handbook/brownfield/import-wizard' },
+]} />

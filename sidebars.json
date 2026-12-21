@@ -33,6 +33,11 @@
           "id": "p4samd/ways-of-working/replace-or-keep",
           "label": "Replace or Keep a Tool",
           "type": "doc"
+        },
+        {
+          "id": "p4samd/ways-of-working/working-with-ai",
+          "label": "Working with AI",
+          "type": "doc"
         }
       ]
     },
