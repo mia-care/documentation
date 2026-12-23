@@ -48,7 +48,7 @@
     ]
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^8.1.7",
+    "@babel/eslint-parser": "^8.1.8",
     "@eslint/js": "^10.0.1",
     "@swc/core": "^1.16.30",
     "eslint": "^10.17.0",

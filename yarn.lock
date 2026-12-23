@@ -336,9 +336,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/eslint-parser@npm:^8.1.7":
-  version: 8.1.7
-  resolution: "@babel/eslint-parser@npm:8.1.7"
+"@babel/eslint-parser@npm:^8.1.8":
+  version: 8.1.8
+  resolution: "@babel/eslint-parser@npm:8.1.8"
   dependencies:
     eslint-scope: ^9.1.0
     eslint-visitor-keys: ^5.0.0
@@ -346,7 +346,7 @@ __metadata:
   peerDependencies:
     "@babel/core": ^8.0.0
     eslint: ^9.0.0 || ^10.0.0
-  checksum: 348955acf4ff498443e8ae8a4c19a10ef62947515e7ddb76ab7e70d6978976d7172ea360c858e7c167d179b4f038a854881eea5a869201e4380888d485606d38
+  checksum: 3d707c4537140ed98390fddb1db692f5ba1987757f94c79b36f9942a76b79f1394b771ac972f64434e2cf65cbfb611ad6e3265eb35008375238413646fe2d72b
   languageName: node
   linkType: hard
 
@@ -13445,7 +13445,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "p4samd-handbook@workspace:."
   dependencies:
-    "@babel/eslint-parser": ^8.1.7
+    "@babel/eslint-parser": ^8.1.8
     "@docusaurus/core": 3.10.2
     "@docusaurus/plugin-client-redirects": 3.10.2
     "@docusaurus/preset-classic": 3.10.2
